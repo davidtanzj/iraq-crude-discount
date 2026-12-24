@@ -158,29 +158,13 @@ def pairs():
     ax.axhline(0,color=MU,lw=1); ax.set_xticks([0,1],['Inside','Outside'],fontsize=15); ax.set_xlim(-.12,1.03); ax.set_ylim(-38,11); ax.set_ylabel('$ a barrel against the benchmark'); ax.tick_params(length=0)
     ax.spines[['top','right','bottom']].set_visible(False); ax.grid(axis='y',color='#E6E6E6'); ax.set_axisbelow(True); fig.subplots_adjust(left=.27,right=.73); out(fig,'fig_pairs')
 def cover():
-    """The October discount drawn as lines leaving Basrah, one for every 50 cents a barrel: 23 for freight, 15 for insurance and delay, 31 left (11.5, 7.5, 15.5)."""
-    fig,ax=plt.subplots(figsize=(10,6.3)); ax.set_title("Where Iraq's $34.5 discount could go",fontsize=20,pad=15,**B); ax.set_facecolor('#E3ECEF')
-    for n,q in geo(): ax.add_patch(Polygon(q,fc='#F3F0E8',ec='#D5D0C2',lw=.7))
-    SA='#C39A45'; NF,NL,NI=23,31,15; gap=.026
-    def ribbon(P,W,O,c,shift):      # centre path, width at each point, line offsets in units of the spacing
-        P=np.array(P,float); k=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; u=np.linspace(0,k[-1],400)
-        g=np.hanning(103)[1:-1]; g/=g.sum()
-        x,y,w,sh=(np.convolve(np.pad(np.interp(u,k,z),50,'reflect',reflect_type='odd'),g,'valid') for z in (P[:,0],P[:,1],W,shift))
-        dx,dy=np.gradient(x),np.gradient(y); n=np.hypot(dx,dy)
-        for o in O: ax.plot(x-dy/n*gap*(o*w+sh),y+dx/n*gap*(o*w+sh),color=c,lw=.7,zorder=3,solid_capstyle='round')
-    c0=[(48.85,29.65),(49.75,28.75),(50.9,27.65),(52.2,26.6)]; o=lambda n: np.arange(n)-(n-1)/2
-    up,dn=(NL+NF)/2+1,-(NL+NI)/2-1
-    ribbon(c0+[(53.6,25.95),(55.2,26.05),(56.35,26.55),(56.75,26.0),(57.3,25.2),(58.5,24.6)],[0,.8,1,1,1,.95,.8,.85,.9,0],o(NL),LE,[0]*10)
-    ribbon(c0+[(53.6,26.2),(54.9,26.9),(55.7,28.3),(55.8,30.2)],[0,.8,1,1,1,1,1,1],o(NF),FR,[0,up*.8,up,up,up,up*.6,up*.2,0])
-    ribbon(c0+[(52.7,25.5),(52.7,24.4),(51.6,23.1)],[0,.8,1,1,1,1,1],o(NI),SA,[0,dn*.8,dn,dn,dn*.5,0,0])
-    for (px,py),c in (((48.85,29.65),INK),((58.5,24.6),LE)): ax.scatter([px],[py],s=150,color=c,ec='white',lw=1.6,zorder=5)
-    def lab(t,xy,at,c): ax.annotate(t,xy or at,at,ha='center',va='center',fontsize=15,color=c,linespacing=1.25,bbox=dict(boxstyle='round,pad=.45',fc='white',ec=INK,lw=1.2),arrowprops=dict(arrowstyle='-',color=INK,lw=1.2) if xy else None,zorder=6,**B)
-    lab("Iraq's discount\n\\$34.5 a barrel",(48.85,29.65),(48.3,31.15),INK); lab('Extra freight\nabout \\$12',None,(55.8,30.4),FR)
-    lab('Insurance and delay\nabout \\$7',None,(51.0,23.1),'#8A6F35'); lab('Left for the trader\nabout \\$15',(58.5,24.6),(59.3,22.9),LE)
-    ax.annotate('Strait of\nHormuz',(56.5,26.55),(58.6,27.6),ha='center',va='center',fontsize=13.5,arrowprops=dict(arrowstyle='-',color=INK),zorder=6)
-    ax.set_xlim(46.2,61.8); ax.set_ylim(22,32); ax.set_aspect(1/np.cos(np.radians(27))); ax.set_xticks([]); ax.set_yticks([])
-    for z in ax.spines.values(): z.set_visible(False)
-    ax.text(.5,-.035,'One October offer at estimated costs. Each line is 50 cents a barrel, and the branches\nshow amounts, not places. Changing one term leaves the trader \\$0 to \\$19.',transform=ax.transAxes,ha='center',va='top',fontsize=13,linespacing=1.3)
-    out(fig,'fig_cover')
+    "The main finding in four columns: the discount, less two costs, leaves the trader's part."
+    fig,ax=plt.subplots(figsize=(8,5.2)); ax.set_title("One October offer and its estimated costs",fontsize=18,pad=18,**B)
+    D=[("Iraq's\ndiscount",0,34.5,INK,'$34.5'),('Extra freight\nthrough Hormuz',22.94,11.56,FR,'about\n$12'),('War insurance\nand delay',15.49,7.45,IN,'about\n$7'),('Left for the trader\n(\\$0 to \\$19 if one\nterm changes)',0,15.49,LE,'about\n$15')]
+    for k,(l,b,h,c,t) in enumerate(D):
+        ax.bar(k,h,.66,bottom=b,color=c); ax.text(k,b+h/2,t,ha='center',va='center',fontsize=17,color=INK if c==IN else 'white',**B)
+    for k,y in ((0,34.5),(1,22.94),(2,15.49)): ax.plot([k+.33,k+.67],[y,y],color=MU,lw=1.2)
+    ax.set_xticks(range(4),[d[0] for d in D],fontsize=14,color=INK); ax.set_ylabel('$ a barrel'); ax.set_ylim(0,36); ax.set_xlim(-.5,3.5); ax.tick_params(length=0); ax.tick_params(axis='y',colors=MU)
+    ax.spines[['top','right','left']].set_visible(False); ax.grid(axis='y',color='#E9E9E9'); ax.set_axisbelow(True); out(fig,'fig_cover')
 if __name__=='__main__':
     for f in (cover,tanker,strait,barrels,jaws,tree,months,river,pairs): f()
