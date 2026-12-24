@@ -1,0 +1,6 @@
+private/
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc

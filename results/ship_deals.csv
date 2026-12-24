@@ -1,0 +1,8 @@
+date,ship,loaded_inside,extra_low,extra_high,published,source
+2026-06-25,Nissos Kea,True,4.9,4.9,4.7,Seatrade Maritime
+2026-08-07,Angola Prosperity,True,9.3,9.3,8.3,Seatrade Maritime
+2026-08-07,Reliance deal,True,10.2,11.1,8.3,Reuters via Gulf Times
+2026-09-11,Front Otra,False,1.7,1.7,11.0,Seatrade Maritime
+2026-09-11,Olympic Life,False,3.6,3.6,11.0,Seatrade Maritime
+2026-09-17,DHT Bronco,False,-1.9,-1.9,9.7,Seatrade Maritime
+2026-09-22,Kuwait Prosperity,False,15.7,15.7,10.3,Riviera

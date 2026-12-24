@@ -1,0 +1,9 @@
+arrangement,insurance,left,months_freight_larger
+"One ship premium, 50% rebate",3.2,6.4,7
+"One ship premium, middle quote",6.5,3.2,7
+"One ship premium, top quote",8.2,1.4,6
+"Ship with 50% rebate, plus cargo cover",7.8,1.8,6
+"Ship and cargo cover, middle quote",11.1,-1.4,5
+"Two ship premiums, middle quote",12.9,-3.3,3
+"Ship and cargo cover, top quote",14.1,-4.5,1
+Two ship premiums and cargo cover,17.5,-7.9,0
