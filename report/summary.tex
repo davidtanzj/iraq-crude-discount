@@ -1,0 +1,55 @@
+% One-page summary, placed after the title page.
+\newcommand{\sumhead}[1]{{\large\bfseries #1\par}\vspace{7pt}}
+\newcommand{\sumrow}[3]{\noindent
+  \begin{minipage}[c]{1.65in}\raggedright\fontsize{17}{20}\selectfont\bfseries\color{#1}#2\end{minipage}\hfill
+  \begin{minipage}[c]{4.7in}\raggedright #3\end{minipage}\par}
+
+\definecolor{sfreight}{HTML}{2F5D4A}
+\definecolor{sleft}{HTML}{B5474A}
+\definecolor{ssand}{HTML}{D9C296}
+\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\begin{center}\Large\bfseries Summary\end{center}
+
+{\large Iraq offered its oil at \$34.50 a barrel below the benchmark. How much of that could a trader keep after getting it out?\par}
+\vfill
+
+\sumhead{How the trade works}
+\begin{center}
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.6mm]},
+  bx/.style={draw,line width=0.8pt,rounded corners=2pt,align=center,minimum width=4.1cm,minimum height=1.75cm}]
+  \node[bx] (a) at (0,0) {\textbf{1. Buy inside}\\the Strait of Hormuz\\at \$34.50 off};
+  \node[bx,draw=sfreight] (b) at (5.6,0) {\textbf{2. Bring it out}\\extra freight \$11.6\\insurance, delay \$7.5};
+  \node[bx,draw=sleft] (c) at (11.2,0) {\textbf{3. Sell outside}\\near the benchmark\\\textcolor{sleft}{\textbf{about \$15.5 left}}};
+  \draw[->,thick] (a) -- (b); \draw[->,thick] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\vfill
+
+\sumhead{What was left if one term changed, \$ a barrel}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=0.5cm,y=0.68cm]
+  \foreach \y/\v/\l/\t/\c in {
+    0/15.5/15.5/{October offer, main case}/sleft,
+    1/10/About 10/{Bought and sold on prices a month apart}/ssand,
+    2/9.5/9.5/{Oil insured as well as the ship}/ssand,
+    3/8.6/8.6/{Ship insurance paid twice}/ssand,
+    4/0/{About 0 ($-$0.3)}/{Priced on 23 October instead}/ssand}{
+    \fill[\c] (0,-\y-0.29) rectangle (\v,-\y+0.29);
+    \node[left] at (-0.2,-\y) {\t};
+    \node[right] at (\v+0.1,-\y) {\l};}
+  \draw (0,0.5) -- (0,-4.5);
+\end{tikzpicture}
+\end{center}
+\vfill
+
+\sumhead{What I found}\vspace{3pt}
+\sumrow{sleft}{\$30m}{The October offer could leave this much on one supertanker cargo, but only on favourable terms that no report confirms.}
+\vspace{11pt}
+\sumrow{sleft}{\$3.2}{This was the average left per barrel from July to January. Insurance terms alone move it from a \$6.4 gain to a \$7.9 loss.}
+\vspace{11pt}
+\sumrow{sfreight}{\$18 to \$22}{When the same crude was priced on both sides of the strait, the gap was this wide, well below \$34.50. In late summer the cost of crossing explained most of it.}
+\vfill
+
+\textbf{Main caution.} These are estimates from offers and quoted costs. They can't show what anyone actually earned.\par
+\endgroup
+\clearpage

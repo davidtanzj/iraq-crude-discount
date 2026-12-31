@@ -38,6 +38,12 @@
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
 
+% Abstract set at 12pt across the full text width, on its own page.
+\renewenvironment{abstract}%
+  {\begin{center}\Large\bfseries\abstractname\end{center}\vspace{4pt}%
+   \fontsize{12}{15.5}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{9pt}}%
+  {\par\clearpage}
+
 \begin{document}
 \begin{titlepage}
 \thispagestyle{empty}
@@ -55,12 +61,18 @@
 \end{titlepage}
 \setcounter{page}{2}
 
+\input{summary}
+
 \begin{abstract}
-In late September 2026 Iraq offered crude for October loading at \$34.50 a barrel below its benchmark, if buyers would collect it from inside the Strait of Hormuz. This report asks how much of that discount a trader could keep after freight and war-risk insurance.
+Iraq sells most of its crude from terminals inside the Persian Gulf, so every barrel has to leave through the Strait of Hormuz, which has been badly disrupted since war began in February 2026. To attract buyers willing to send a ship in, Iraq cut its price. In late September it offered Basrah Medium, its main export grade, at \$34.50 a barrel below the benchmark for October loading, or about \$70 million on a supertanker cargo. This report asks how much of that discount a trader could have kept after paying to get the oil out.
 
-At published rates, with one war premium on the ship and the oil resold at the benchmark, about \$15.5 a barrel was left, or \$30 million on a supertanker cargo. That figure depends on terms no report gives. War cover on the cargo takes it to \$9.5 and a second ship premium to \$8.6. Pricing the purchase and the resale a month apart takes it to about \$10, and at the prices of 23 October nothing was left. From July to January the average ranged from a \$6 gain to an \$8 loss a barrel, depending on the insurance.
+I start from the gap between the price of oil inside and outside the strait and subtract the extra freight, the war-risk insurance, and the cost of delay. The inputs are Iraq's reported offers, published tanker rates, brokers' insurance quotes, reported ship charters, and Bloomberg prices. I then change one term of the deal at a time, repeat the sum for each month from July to January, and check the price gap and the freight against separate evidence.
 
-Two checks support a more modest view of the opportunity than the October offer suggests. When Iraq or Qatar priced the same crude on both sides of the strait, the gap ran from \$18 to \$22 a barrel, and crossing cost an estimated \$14 to \$18 in late summer and \$19 to \$31 in December. The published ship rate was also contested in court, and reported charters are too few to settle it. The discount could pay well for a trader who had a ship, favourable insurance, and matched pricing months. Without them, much or all of it went on getting the oil out.
+At published freight rates, with one war premium on the ship and the oil bought and resold against the same month's benchmark, the October offer left about \$15.5 a barrel, or \$30 million a cargo. Extra freight took \$11.6, and insurance and delay \$7.5. No report gives the actual terms, and they decide the answer. Insuring the oil as well as the ship cuts the margin to \$9.5, a second ship premium to \$8.6, and pricing the purchase and the resale a month apart to about \$10. A trader who had fixed neither the ship nor the resale had nothing left at the prices of 23 October.
+
+October was also the best month. From July to January the average left was \$3.2 a barrel with one ship premium, and other insurance terms move it from a gain of \$6.4 to a loss of \$7.9. When Iraq or Qatar priced the same crude on both sides of the strait, the gap was only \$18 to \$22. Crossing cost an estimated \$14 to \$18 in late summer, which explains most of that gap, and \$19 to \$31 in December, so some December quotes probably couldn't be traded. The freight figures are uncertain too, because the published rate was contested in court and few charters were reported.
+
+The headline discount was therefore mostly a payment for getting the oil out. It could pay well for a trader who already had a ship, favourable insurance, and matched pricing months, while others could have kept a few dollars or nothing. These are estimates from offers and quoted costs, and they can't show what any trader, shipowner, or insurer actually earned.
 \end{abstract}
 
 \section{Introduction}
