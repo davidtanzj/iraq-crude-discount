@@ -12,6 +12,7 @@
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
+\usepackage{placeins}
 \graphicspath{{figs/}}
 \setlist{itemsep=2pt,topsep=4pt}
 \setlength{\emergencystretch}{2em}
@@ -185,7 +186,7 @@ Figure~\ref{fig:oilship} shows that no single month drives this. In October, whe
 
 \figs{fig_oilship.pdf}{Estimated margin for a trader who held a ship at \$50,000 a day, rounded to whole dollars a barrel. The height of each hull is the ship's part and the red cargo is the oil's. A red weight under the water is a loss on the oil, to be taken off the ship's part. Freight is at published rates with one war premium on the ship, and January uses the freight of 15 December, the latest I have.}{fig:oilship}
 
-The split charges insurance and delay to the oil, because a trader pays them with or without a ship of their own. Charging them to the ship instead would give the ship \$15.6 and the oil \$10.0, so the ship would still hold about three-fifths of the margin.
+The split charges insurance and delay to the oil, because a trader pays them with or without a ship of their own. Charging them to the ship instead would give the ship \$15.6 and the oil \$10.0, so the ship would still hold about three-fifths of the margin at the published rate, though with less room for lower freight (Table~\ref{tab:equal}).
 
 \subsection{Why a discount on oil ended up in the ship}
 There is an obvious objection. A ship on an old, low hire gains whenever freight soars, whatever it carries, so this might say nothing about Iraq's discount. That is true of part of the ship's \$22.5. About \$10.9 is what the ship would have made on an ordinary voyage from outside the strait.
@@ -201,7 +202,9 @@ The published rate for loading inside the Gulf was disputed, so the split has to
 
 The ship's share falls from 88\% at the published rate to 73\% at three-quarters and 54\% at half. The two are equal at about 45\%, and at a third the oil leads with 62\%. The evidence on true earnings sits close to that line. Frontline's chief executive said that listed companies on this route had made about half of what the index implied, partly because of long waits \cite{frontline}, while Chi and Ewald put listed owners at about a third of the benchmark in mid-2026 \cite{chi}. The conclusion is therefore strong at anything near the published rate, narrow at half of it, and wrong at a third.
 
-That line moves with the insurance terms, because insurance comes out of the oil's part (Table~\ref{tab:equal}). Dearer cover leaves less in the oil, so the ship leads even at lower freight. Cheaper cover does the opposite, and with half the premium rebated the oil would lead at Frontline's half. The weak spot is the last row, where insurance and delay are charged to the ship and it leads only above 84\%. I charge them to the oil because both traders pay them, so having a ship saves neither.
+Those readings assume that the whole shortfall is a lower freight rate. Waiting works differently, because it cuts what the ship earns without making the crossing cheaper, so the oil gains nothing. If Frontline's half came entirely from waiting, the ship would still give about \$10.6 against \$3.2 for the oil.
+
+The 45\% line also moves with the insurance terms, because insurance comes out of the oil's part (Table~\ref{tab:equal}). Dearer cover leaves less in the oil, so the ship leads even at lower freight. Cheaper cover does the opposite, and with half the premium rebated the oil would lead at Frontline's half. The weak spot is the last row, where insurance and delay are charged to the ship and it leads only above 84\%. I charge them to the oil because both traders pay them, so having a ship saves neither.
 
 \begin{table}[htbp]\centering\small
 \begin{tabular}{lr}
@@ -231,7 +234,7 @@ The counterparty on one of those ships was Mercuria, one of the larger buyers of
 Hunter's income follows the index by contract, so it can't show that the index was right. It does show how much a fixed hire was worth to whoever held one.
 
 \subsection{What this means for the buyers}
-Bloomberg reported that Vitol took about 30\% of Iraq's exports from June to October and that typical margins were about \$20 million a supertanker, or \$10 a barrel, with \$30 million in some cases \cite{bbgfeature,shafaqdec}. Those margins lie between the two cases here, \$3 without a ship and \$26 with one, as averages. They could come from cheaper ships, better insurance terms, or the best cargoes, and no report says which. Lower freight would explain them too. At half the published rate, a trader who hired a ship would have kept about \$9, close to Bloomberg's typical figure, so those margins may be a sign that real freight was nearer Frontline's half.
+Bloomberg reported that Vitol took about 30\% of Iraq's exports from June to October and that typical margins were about \$20 million a supertanker, or \$10 a barrel, with \$30 million in some cases \cite{bbgfeature,shafaqdec}. Those margins lie between the two cases here, \$3 without a ship and \$26 with one, as averages. They could come from cheaper ships, better insurance terms, or the best cargoes, and no report says which. Lower freight would explain them too. From July to October a trader who hired a ship would have kept about \$7 at the published rate and \$11 at half of it, so a typical \$10 would also fit freight somewhat below the published rate. Section~\ref{sec:verdict} weighs the evidence on that.
 
 Some buyers never needed a ship. Vitol sold October Basrah Medium to Indian Oil at \$32 below Dubai and Mercuria sold at \$28 below, both for loading at Basrah. They passed on most of the discount and left the crossing, and whatever a ship could earn from it, to the next buyer.
 
@@ -249,10 +252,12 @@ Five of the nine priced deals were reported to load inside the strait (Figure~\r
 
 September's four deals can't test the rate. They range from $-$\$1.9 to \$15.7 against a published \$9.7 to \$11.0, and their sources don't say whether the ships loaded inside the strait. A negative figure suggests that at least one never crossed. I found no priced deal for loading inside after 22 September.
 
-\subsection{What the other reports say}
+\subsection{What the other reports say}\label{sec:verdict}
 Three reports put the cost near the published rate or above it. A trade source told Reuters in early July that lifting oil from inside the Gulf cost \$15 a barrel more than outside \cite{reuters15}, against an estimate here of about \$6 for freight and insurance that week. For early October the broker Poten put freight from the Gulf to the Far East at almost \$33 a barrel \cite{poten}, near the \$36 that the published rate gives. Bloomberg priced a 30-day voyage in December at about \$35 million for the ship and \$17 million for insurance \cite{bbgfeature}, and my inputs give about \$39 million and \$17 million. On the other side are Frontline's half and Chi and Ewald's third, which Section~\ref{sec:test} uses.
 
-The checks therefore fall into two groups. Reports on single voyages sit close to the published rate: August's two ships cost more than it did, and the figures from Poten and Bloomberg are about a tenth lower. Results averaged over a fleet, which include waiting, sit at half or below. September's deals can't test the rate, and December's price gap suggests that it was too high by then (Section~\ref{sec:december}). A trader who already had a ship near Basrah and didn't wait would be closer to the first group, where the ship leads clearly. One whose ship waited for weeks would be closer to the second, where the lead is narrow or gone.
+The checks therefore fall into two groups. Estimates for single voyages sit close to the published rate: August's two ships cost more than it did, and the figures from Poten and Bloomberg are about a tenth lower, though both may draw on the same Baltic rate. Results averaged over a fleet, which include waiting, sit at half or below. September's deals can't test the rate, and December's price gap may mean that it was too high by then (Section~\ref{sec:december}).
+
+None of this settles the true rate. It does narrow what would overturn the finding, because time lost to waiting doesn't help the oil. At the levels reported here, the oil leads only if the rate for the voyage itself was less than about 45\% of the published one.
 
 \section{Was the price gap real?}\label{sec:pairs}
 
@@ -342,6 +347,7 @@ Iraq offered Basrah Medium at \$14 to \$16 below its benchmark for July \cite{ju
 
 \figs{fig_months.pdf}{Each barrel is as tall as the month's price gap, and the numbers are \$ a barrel for a trader who hires a ship at published rates, with one ship premium. The dashed boxes in December and January are the insurance and delay that the gap couldn't cover. The outside price is an estimate for August and that of a similar crude for July, October, and November. September includes the looser pairs of late that month.}{fig:split}
 
+\FloatBarrier
 \section{What the evidence can't show}\label{sec:limits}
 
 \subsection{Who ended up with the money}
