@@ -1,4 +1,4 @@
-"""The illustrated charts in the report: tanker, map, barrels, closing gap, choices, months, river, and price pairs."""
+"""The illustrated charts in the report: cover, oil and ship, freight test, map, months, and price pairs."""
 import json, glob, numpy as np, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
@@ -17,86 +17,6 @@ def out(fig,n):
     from matplotlib.transforms import Bbox      # crop evenly about the plot, so centring the file centres the plot
     fig.canvas.draw(); t=fig.get_tightbbox(); a=fig.axes[0].get_position(); m=(a.x0+a.x1)/2*fig.get_figwidth(); h=max(m-t.x0,t.x1-m)+.03; bb=Bbox([[m-h,t.y0-.05],[m+h,t.y1+.05]])
     fig.savefig(R+f'report/figs/{n}.pdf',bbox_inches=bb,metadata={'CreationDate':None}); plt.close(fig)
-
-def tanker():
-    "66 containers of $1m: 34.5 x 1.914m barrels = $66m; freight 22, insurance and delay 14, left 30."
-    fig,ax=new("What Iraq's $66 million discount could pay for",9,5)
-    cols=[FR]*22+[IN]*14+[LE]*30; k=0
-    for c in range(17):
-        for r in range(4):
-            if c==16 and r<2: continue        # 16*4+2 = 66
-            ax.add_patch(FancyBboxPatch((c+.09,r+.09),.82,.82,boxstyle='round,pad=0,rounding_size=.12',fc=cols[k],ec='none')); k+=1
-    assert k==66
-    ax.add_patch(Polygon([(-3.62,-.25),(-3.2,4.3),(-3.0,4.3),(-3.0,4.3),(-.25,4.3),(-.25,-.25)],fc='#3A3A3A'))
-    ax.add_patch(Polygon([(-3.6,-.02),(16.2,.02),(17.1,1.95),(18.3,4.3),(19.0,4.3),(17.0,-.75),(-3.65,-.75)],fc='#3A3A3A'))
-    ax.add_patch(Rectangle((-2.9,4.3),2.2,2.0,fc='#8A8A8A')); ax.add_patch(Rectangle((-2.5,6.3),.7,.9,fc=LE))
-    for i in range(4): ax.add_patch(Rectangle((-2.7+.5*i,5.5),.3,.35,fc='white'))
-    ax.plot([-4.6,20],[-.05,-.05],color='none')
-    x=np.linspace(-5,20,400); ax.fill_between(x,-1.7,-.55+.1*np.sin(x*2.4),color='#DCE6EA',lw=0,zorder=3)
-    for a,b,t,c in ((0,5.5,'Extra freight\n$22 million',FR),(5.5,9,'Insurance\nand delay\n$14 million','#8A6F35'),(9,17,'Left for the trader\n$30 million',LE)):
-        ax.plot([a+.15,b-.15],[4.55]*2,color=c,lw=2.5); ax.text((a+b)/2,4.8,t,ha='center',va='bottom',color=c,fontsize=13,**B)
-    ax.text(7.5,-2.15,'One square is $1 million on a cargo of 1.9 million barrels',ha='center',va='top',color=MU)
-    ax.set_xlim(-5,20); ax.set_ylim(-3,7.6); ax.set_aspect('equal'); out(fig,'fig_tanker')
-
-def barrels():
-    fig,ax=new("Same barrel, six sets of terms",10.6,5.4)
-    D=[('One ship\npremium',11.6,7.5,15.5,34.5),('War cover on\nthe cargo too',11.6,13.4,9.5,34.5),('Two ship\npremiums',11.6,14.3,8.6,34.5),('Ten more\ndays waiting',11.6,14.0,9,34.5),('Priced one\nmonth apart',11.6,7.5,10,28.9),('Prices of\n23 October',16.8,8.0,-.3,24.5)]
-    w=.36; H=34.5
-    def shape(x):   # barrel with slightly bulging sides
-        y=np.linspace(0,H,60); b=w*(1+.13*np.sin(np.pi*y/H)); return np.r_[np.c_[x-b,y],np.c_[x+b,y][::-1]]
-    for i,(l,f,n,m,g) in enumerate(D):
-        P=Polygon(shape(i),fc='#F1F1EF',ec='none'); ax.add_patch(P); y=0; lv=max(m,0)
-        for v,c in ((f,FR),(n,IN),(lv,LE)):
-            r=Rectangle((i-.5,y),1,v,fc=c,ec='white',lw=1.5); ax.add_patch(r); r.set_clip_path(P); 
-            if v>1: ax.text(i,y+v/2,f'{v:g}',ha='center',va='center',color=INK if c==IN else 'white',fontsize=13)
-            y+=v
-        if g<34: ax.text(i,(y+H)/2,'smaller\ngap',ha='center',va='center',color=MU,fontsize=12)
-        s=shape(i); ax.add_patch(Polygon(s,fill=False,ec=INK,lw=2))
-        ax.text(i,H+1.3,(f'${m:g} left' if m%1 else f'About ${m:g}') if m>0 else f'${-m:g} loss',ha='center',color=LE,fontsize=15,**B); ax.text(i,-1.3,l,ha='center',va='top')
-    for j,(t,c) in enumerate((('Extra freight',FR),('Insurance and delay',IN),('Left for the trader',LE))):
-        X=(.85,2.0,3.5)[j]; ax.add_patch(Rectangle((X,-10.3),.13,1.5,fc=c)); ax.text(X+.18,-9.6,t,va='center',fontsize=13)
-    ax.set_xlim(-.55,5.55); ax.set_ylim(-11,38); out(fig,'fig_barrels')
-
-def river():
-    fig,ax=new("Where the average gap could go, July to January",10,4.6)
-    def band(x0,x1,a0,b0,a1,b1,c):
-        t=np.linspace(0,1,80); s=t*t*(3-2*t); x=x0+(x1-x0)*t+(0 if a0!=a1 else .02*t); ax.fill_between(x,a0+(a1-a0)*s,b0+(b1-b0)*s,color=c,lw=0)
-    f,n,m=11.56,6.82,3.18; T=f+n+m
-    ax.add_patch(Rectangle((0,0),.28,T,fc=INK)); ax.text(-.1,T/2,"Average\nprice gap\n$21.6",ha='right',va='center',fontsize=15,**B)
-    band(.28,5,0,m,0,m,LE); band(.28,2.6,m,m+n,m,m+n,IN); band(.28,1.9,m+n,T,m+n,T,FR)
-    band(1.9,5,m+n,T,17,17+f,FR); band(2.6,5,m,m+n,6.8,6.8+n,IN)
-    for y,h,t,v,c in ((17,f,'Extra freight','$11.6',FR),(6.8,n,'Insurance and delay','$6.8','#8A6F35'),(0,m,'Left for the trader','$3.2',LE)):
-        ax.text(5.12,y+h/2+.1,f'{v}\n',ha='left',va='center',fontsize=15,color=c,linespacing=1.1,**B); ax.text(5.12,y+h/2-.75,t,ha='left',va='center')
-    ax.set_xlim(-1.2,7.1); ax.set_ylim(-1,29.5); out(fig,'fig_river')
-
-def jaws():
-    fig,ax=plt.subplots(figsize=(9,5.6)); ax.set_title('How October’s margin disappeared in 24 days',fontsize=17.5,pad=15,**B)
-    d=[0,17,24]; g=[34.5,30,24.5]; c=[19.0,22.3,24.8]
-    X=np.linspace(0,24,500); Gx=np.interp(X,d,g); Cx=np.interp(X,d,c)
-    ax.fill_between(X,Cx,Gx,where=Gx>=Cx,color=LE,alpha=.22,lw=0); ax.plot(d,g,'-o',color=INK,lw=3,ms=9); ax.plot(d,c,'-o',color=FR,lw=3,ms=9)
-    for x,a,b,t in ((0,34.5,19.0,'$15.5 left'),(17,30,22.3,'$7.7')):
-        ax.annotate('',(x+.3,a-.6),(x+.3,b+.6),arrowprops=dict(arrowstyle='<->',color=LE,lw=1.8)); ax.text(x+.65 if x<5 else x-.1,(a+b)/2,t,color=LE,fontsize=15,va='center',ha='left' if x<5 else 'right',**B)
-    ax.text(24.5,24.65,'Nothing\nleft',color=LE,fontsize=15,va='center',**B)
-    ax.text(7.6,33.8,'Price gap across the strait',**B); ax.text(7.6,18.6,'Freight, insurance, and delay',color=FR,**B)
-    ax.set_xticks(d,['29 September','16 October','23 October']); ax.set_ylabel('$ a barrel'); ax.set_ylim(14,37); ax.set_xlim(-1,28)
-    ax.spines[['top','right']].set_visible(False); ax.tick_params(length=0); ax.grid(axis='y',color='#E6E6E6'); ax.set_axisbelow(True); out(fig,'fig_closing')
-
-def tree():
-    fig,ax=new('Three contract terms, eight outcomes',10,6)
-    base,cargo,ship,month=15.49,5.96,6.89,5.61
-    N=lambda x,y,v,big=False,r=1: (ax.scatter([x],[y],s=1400 if big else 820,color=LE if v>0.5 else '#4A4A4A',zorder=3), ax.text(x,y,f'{v:.{r}f}'.replace('-','−'),color='white',ha='center',va='center',zorder=4,fontsize=12,**B))
-    L=lambda x0,y0,x1,y1: ax.add_patch(PathPatch(Path([(x0,y0),((x0+x1)/2,y0),((x0+x1)/2,y1),(x1,y1)],[1,4,4,4]),fill=False,ec='#BDBDBD',lw=3))
-    N(0,3.5,base,True)
-    for i in (0,1):
-        y1=5.5-4*i; v1=base-cargo*i; L(0,3.5,1,y1); N(1,y1,v1); ax.text(.5,[5.05,1.95][i],['No','Yes'][i],ha='center',va='center',color=MU,bbox=dict(fc='white',ec='none',pad=1))
-        for j in (0,1):
-            y2=y1+1-2*j; v2=v1-ship*j; L(1,y1,2,y2); N(2,y2,v2)
-            for k in (0,1):
-                y3=y2+.5-k; v3=v2-month*k; L(2,y2,3,y3); N(3,y3,v3,r=1-k)
-    for x,t in ((1,'War cover on\nthe cargo?'),(2,'Second ship\npremium?'),(3,'Priced one\nmonth apart?')): ax.text(x,8.05,t,ha='center',va='center',**B)
-    ax.text(0,4.45,'Starting\npoint',ha='center',va='bottom'); ax.text(3.28,7,'no',va='center',color=MU); ax.text(3.28,6,'yes',va='center',color=MU)
-    ax.text(1.5,-.95,'$ a barrel left. Upper branch is no, lower branch is yes. The dark circle is a loss.',ha='center',color=MU,fontsize=13)
-    ax.set_xlim(-.35,3.5); ax.set_ylim(-1.2,8.5); out(fig,'fig_choices')
 
 def geo():
     T=json.load(open(R+'geo/countries-10m.json')); s,t=T['transform']['scale'],T['transform']['translate']
@@ -158,13 +78,38 @@ def pairs():
     ax.axhline(0,color=MU,lw=1); ax.set_xticks([0,1],['Inside','Outside'],fontsize=15); ax.set_xlim(-.12,1.03); ax.set_ylim(-38,11); ax.set_ylabel('$ a barrel against the benchmark'); ax.tick_params(length=0)
     ax.spines[['top','right','bottom']].set_visible(False); ax.grid(axis='y',color='#E6E6E6'); ax.set_axisbelow(True); fig.subplots_adjust(left=.27,right=.73); out(fig,'fig_pairs')
 def cover():
-    "The main finding in four columns: the discount, less two costs, leaves the trader's part."
-    fig,ax=plt.subplots(figsize=(8,5.2)); ax.set_title("One October offer and its estimated costs",fontsize=18,pad=18,**B)
-    D=[("Iraq's\ndiscount",0,34.5,INK,'$34.5'),('Extra freight\nthrough Hormuz',22.94,11.56,FR,'about\n$12'),('War insurance\nand delay',15.49,7.45,IN,'about\n$7'),('Left for the trader\n(\\$0 to \\$19 if one\nterm changes)',0,15.49,LE,'about\n$15')]
-    for k,(l,b,h,c,t) in enumerate(D):
-        ax.bar(k,h,.66,bottom=b,color=c); ax.text(k,b+h/2,t,ha='center',va='center',fontsize=17,color=INK if c==IN else 'white',**B)
-    for k,y in ((0,34.5),(1,22.94),(2,15.49)): ax.plot([k+.33,k+.67],[y,y],color=MU,lw=1.2)
-    ax.set_xticks(range(4),[d[0] for d in D],fontsize=14,color=INK); ax.set_ylabel('$ a barrel'); ax.set_ylim(0,36); ax.set_xlim(-.5,3.5); ax.tick_params(length=0); ax.tick_params(axis='y',colors=MU)
-    ax.spines[['top','right','left']].set_visible(False); ax.grid(axis='y',color='#E9E9E9'); ax.set_axisbelow(True); out(fig,'fig_cover')
+    "The main finding: one margin that divides into a wide band for the ship and a thin one for the oil."
+    from matplotlib.colors import LinearSegmentedColormap as LC
+    fig,ax=plt.subplots(figsize=(9.6,5.9)); ax.axis('off'); ax.set_title('The margin was in the ship, not the oil',fontsize=19,pad=14,**B)
+    T,S,O=25.6,22.5,3.2; up,dn=3.2,2.2; w=.13; t=np.linspace(0,1,200); e=t*t*(3-2*t); x0,x1=1+w,5.1
+    def band(a0,a1,d,c):
+        lo,hi=a0+d*e,a1+d*e; x=x0+(x1-x0)*t
+        P=Polygon(np.r_[np.c_[x,hi],np.c_[x,lo][::-1]],fc='none',ec='none'); ax.add_patch(P)
+        im=ax.imshow(np.linspace(0,1,400)[None],extent=(x0,x1,lo.min(),hi.max()),aspect='auto',cmap=LC.from_list('b',['#D5D5D2',c]),zorder=1); im.set_clip_path(P)
+    band(O,T,up,'#7FA593'); band(0,O,-dn,'#D08A86')
+    for x,y,h,c in ((1,0,T,INK),(x1,O+up,S,FR),(x1,-dn,O,LE)): ax.add_patch(Rectangle((x,y),w,h,fc=c,ec='none',zorder=3))
+    ax.text(.84,T/2+2.6,'About \\$26',ha='right',va='center',fontsize=19,**B); ax.text(.84,T/2-1.6,'a barrel, for a\ntrader who already\nhad a ship',ha='right',va='center',fontsize=14,linespacing=1.3)
+    for n,v,y,c in (('The ship','about \\$23',O+up+S/2,FR),('The oil','about \\$3',-dn+O/2,LE)):
+        ax.text(x1+w+.16,y+1.15,n,ha='left',va='center',fontsize=19,color=c,**B); ax.text(x1+w+.16,y-1.35,v,ha='left',va='center',fontsize=15)
+    ax.set_xlim(-1.15,7.25); ax.set_ylim(-3.2,T+up+.4); out(fig,'fig_cover')
+def oil_ship():
+    "Monthly margin of a trader with a ship, split into ship and oil. Labels are whole dollars."
+    M=pd.read_csv(R+'results/oil_or_ship.csv',index_col='load'); fig,ax=plt.subplots(figsize=(9,5)); ax.set_title('Ship and oil, month by month',fontsize=17.5,pad=34,**B)
+    for i,(k,r) in enumerate(M.iterrows()):
+        up=max(r.oil,0); ax.bar(i,r.ship,.64,bottom=up,color=FR); ax.bar(i,r.oil,.64,color=LE)
+        ax.text(i,up+r.ship/2,f'{r.ship:.0f}',ha='center',va='center',color='white',fontsize=15,**B)
+        big=abs(r.oil)>3; ax.text(i if big else i+.38,r.oil/2,f'{r.oil:.0f}'.replace('-','\u2212'),ha='center' if big else 'left',va='center',color='white' if big else LE,fontsize=15,**B)
+    ax.axhline(0,color=INK,lw=1); ax.set_xticks(range(7),['July','August','September','October','November','December','January'],fontsize=13); ax.tick_params(length=0); ax.set_ylabel('$ a barrel'); ax.set_ylim(-11,53); ax.set_xlim(-.55,6.55)
+    for x,t,c in ((.27,'The ship',FR),(.57,'The oil',LE)): ax.add_patch(Rectangle((x,1.035),.025,.04,fc=c,transform=ax.transAxes,clip_on=False)); ax.text(x+.035,1.055,t,transform=ax.transAxes,va='center',fontsize=14)
+    ax.spines[['top','right','left','bottom']].set_visible(False); ax.grid(axis='y',color='#E9E9E9'); ax.set_axisbelow(True); ax.tick_params(axis='x',pad=8); out(fig,'fig_oilship')
+def freight_test():
+    "The July to January average if ships earned only part of the published rate."
+    F=pd.read_csv(R+'results/freight_test.csv',index_col=0); fig,ax=plt.subplots(figsize=(9,4.8)); ax.set_title('If ships earned less than the published rate',fontsize=17.5,pad=34,**B)
+    for i,(k,r) in enumerate(F.iterrows()):
+        ax.bar(i,r.oil,.58,color=LE); ax.bar(i,r.ship,.58,bottom=r.oil,color=FR)
+        for y,v in ((r.oil/2,r.oil),(r.oil+r.ship/2,r.ship)): ax.text(i,y,f'{v:.1f}',ha='center',va='center',color='white',fontsize=15,**B)
+    ax.set_xticks(range(4),['Published\nrate','Three-quarters','Half','A third'],fontsize=13.5); ax.tick_params(length=0); ax.set_ylabel('$ a barrel, July to January average'); ax.set_ylim(0,28); ax.set_xlim(-.55,3.55)
+    for x,t,c in ((.27,'The ship',FR),(.57,'The oil',LE)): ax.add_patch(Rectangle((x,1.035),.025,.04,fc=c,transform=ax.transAxes,clip_on=False)); ax.text(x+.035,1.055,t,transform=ax.transAxes,va='center',fontsize=14)
+    ax.spines[['top','right','left']].set_visible(False); ax.grid(axis='y',color='#E9E9E9'); ax.set_axisbelow(True); out(fig,'fig_freighttest')
 if __name__=='__main__':
-    for f in (cover,tanker,strait,barrels,jaws,tree,months,river,pairs): f()
+    for f in (cover,oil_ship,freight_test,strait,months,pairs): f()
