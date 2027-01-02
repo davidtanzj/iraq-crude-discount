@@ -136,19 +136,21 @@ def freight_test():
     ax.text(99,24,f'The ship, {a.ship:.1f}',color=FR,fontsize=15.5,ha='left',va='bottom',**B); ax.text(99,a.oil-.9,f'The oil, {a.oil:.1f}',color=LE,fontsize=15.5,ha='left',va='top',**B)
     ax.text(80,11.3,'Ship ahead',color=FR,fontsize=15,ha='center',va='center'); ax.text(24.5,7.9,'Oil ahead',color=LE,fontsize=13,ha='center',va='center')
     ax.set_xlim(101,20); ax.set_ylim(0,26.5); ax.set_xticks([100,80,60,40,20],['100%','80%','60%','40%','20%']); ax.tick_params(axis='x',pad=10); ax.set_xlabel('What ships really earned, as a share of the published rate',labelpad=8); ax.set_ylabel('$ a barrel'); clean(ax); ax.grid(axis='y',color='#EEEEEE'); ax.set_axisbelow(True); out(fig,'fig_freighttest')
-def crossing_race():
-    "Each ship stops at the cost of crossing. The black bar is the price gap it had to beat."
-    G=pd.read_csv(R+'results/gap_against_cost.csv'); fig,ax=plt.subplots(figsize=(10.4,6.4)); ax.set_title('Did the price gap cover the crossing?',fontsize=17.5,pad=14,**B)
-    N=['Qatar,\nlate August','Iraq,\nSeptember','Iraq, December\n(costs to 2 Dec)','Iraq, December\n(costs on 15 Dec)']; ax.add_patch(Rectangle((0,-.75),34,4.4,fc='#EAF0F2',ec='none',zorder=0))
+def bridges():
+    "The water is as wide as the cost of crossing at the middle insurance quote, and the bridge is as long as the price gap."
+    G=pd.read_csv(R+'results/gap_against_cost.csv'); N=['Qatar,\nlate August','Iraq,\nSeptember','Iraq, December\n(costs to 2 Dec)','Iraq, December\n(costs on 15 Dec)']
+    fig,ax=plt.subplots(figsize=(10.4,6.6)); ax.axis('off'); ax.set_title('Was the price gap long enough to bridge the strait?',fontsize=17.5,pad=12,**B)
     for i,r in enumerate(G.itertuples()):
-        y=3-i; f=(r.freight_low+r.freight_high)/2; h=.3
-        for a_,b_,c0,c1 in ((0,f,'#C3D5CC',FR),(f,r.cost_middle,IN,IN)): im=ax.imshow(np.linspace(0,1,200)[None],extent=(a_,b_,y-h/2,y+h/2),aspect='auto',cmap=LC.from_list('g',[c0,c1]),zorder=2)
-        ax.plot([r.cost_low,r.cost_high],[y-.27]*2,color='#8A7443',lw=1.6,zorder=3); [ax.plot([v,v],[y-.33,y-.21],color='#8A7443',lw=1.6,zorder=3) for v in (r.cost_low,r.cost_high)]
-        ax.add_patch(Rectangle((r.gap_low-.12,y-.4),r.gap_high-r.gap_low+.24,.8,fc=INK,ec='none',zorder=5)); boat(ax,r.cost_middle-1.16*.42*2.3*1.25,y-.16,LE if r.cost_middle>r.gap_high else '#1E4534',.42,2.3*1.25)
-        g=('at least ' if i==1 else '')+f'{r.gap_low:.0f} to {r.gap_high:.0f}'; ax.text((r.gap_low+r.gap_high)/2,y+.44,g,ha='center',va='bottom',fontsize=12.5,zorder=7,**B)
-        ax.text(f/2,y,f'{f:.0f}',ha='center',va='center',color=INK,fontsize=12.5,zorder=6)
-    H=[Rectangle((0,0),1,1,fc=c) for c in (INK,'#7FA593',IN)]; ax.legend(H,['Price gap','Extra freight','Insurance, middle quote'],ncol=3,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.13),fontsize=13,handlelength=1,handleheight=1)
-    ax.set_yticks([3,2,1,0],N,fontsize=13); ax.set_xlim(0,34); ax.set_ylim(-.75,3.8); ax.set_xlabel('$ a barrel'); ax.set_aspect('auto'); clean(ax); ax.set_position([.21,.2,.58,.68]); out(fig,'fig_gapcost')
+        y=(3-i)*2; c=r.cost_middle; g=(r.gap_low+r.gap_high)/2; X=np.linspace(0,c,300); ax.fill_between(X,y-.25+.05*np.sin(X*3),y-.8,color='#AFC6CE',lw=0)
+        ax.add_patch(Polygon([(-2.2,y),(0,y),(.5,y-.8),(-2.2,y-.8)],fc='#C9BFA3')); ax.add_patch(Polygon([(c,y),(36,y),(36,y-.8),(c-.5,y-.8)],fc='#E3DBC5')); col=FR if g>=c-.3 else LE; a=np.linspace(0,g,200)
+        ax.add_patch(Rectangle((0,y),g,.13,fc=col,zorder=4)); n=5
+        for k in range(n): x0,x1=g*k/n,g*(k+1)/n; q=np.linspace(x0,x1,30); ax.plot(q,y+.13+.42*np.sin(np.pi*(q-x0)/(x1-x0)),color=col,lw=2.2,zorder=4)
+        for k in range(1,n): ax.plot([g*k/n]*2,[y-.62,y],color=col,lw=3,zorder=3) if g*k/n<c else None
+        ax.text(g*.5,y-.56,f'cost {c:.0f}',ha='center',va='center',fontsize=13,zorder=6); ax.text(g/2,y+.68,f'price gap {"at least " if i==1 else ""}{r.gap_low:.0f} to {r.gap_high:.0f}',ha='center',fontsize=13.5,color=col,zorder=6,**B)
+        if g<c-.3: ax.annotate('',(c,y+.07),(g,y+.07),arrowprops=dict(arrowstyle='<->',color=LE,lw=1.4,ls='--')) if c-g>2 else None; ax.text(c+.6,y+.17,f'{c-g:.0f} short' if c-g>1.5 else 'just short',color=LE,fontsize=13,**B)
+        else: ax.text(36,y+.17,'reaches across',color=FR,fontsize=13,ha='right',**B)
+        ax.text(-2.6,y-.3,N[i],ha='right',va='center',fontsize=13)
+    ax.set_xlim(-9,36.3); ax.set_ylim(-1,7.2); out(fig,'fig_gapcost')
 def deal_ships():
     "Ship deals against the published extra for loading inside. June's three deals are one rounded range, because two of the rates are licensed, set against the average published difference on their dates (4.4)."
     D=pd.read_csv(R+'results/ship_deals.csv',parse_dates=['date']); D=D[D.date>='2026-07-01']; fig,ax=plt.subplots(figsize=(10.4,6)); ax.set_title('Nine reported ship deals',fontsize=17.5,pad=14,**B)
@@ -163,4 +165,4 @@ def deal_ships():
     ax.legend(handles=[Rectangle((0,0),1,1,fc=FR,label='Loaded inside'),Rectangle((0,0),1,1,fc=SF,label='Loading port unclear'),Line2D([],[],color=INK,lw=3,label='Published rate')],ncol=3,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.12),fontsize=13,handlelength=1,handleheight=1)
     ax.set_yticks([r[0] for r in rows],[r[1] for r in rows],fontsize=12.5); ax.set_xlim(-5,19); ax.set_ylim(-.7,top+.75); ax.set_xlabel('Extra freight, $ a barrel'); ax.set_xticks([0,5,10,15]); clean(ax); ax.set_position([.21,.2,.58,.68]); out(fig,'fig_deals')
 if __name__=='__main__':
-    for f in (cover,oil_ship,freight_test,strait,months,pairs,crossing_race,deal_ships): f()
+    for f in (cover,oil_ship,freight_test,strait,months,pairs,bridges,deal_ships): f()
