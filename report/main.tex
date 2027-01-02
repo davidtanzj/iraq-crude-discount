@@ -85,7 +85,7 @@ Anyone reading that number thinks first of the oil. Bloomberg called it a once-i
 \figs{fig_map.pdf}{The October offer, with the outside price of late September. The route is a sketch. The bar is for a trader who hires a ship at published freight, with one war premium on the ship and matched pricing months. October was the oil's best month, and a trader who already had a ship would have kept about \$34 more. The source for the outside price gives no loading month.}{fig:map}
 
 \subsection{Question and approach}
-To find out whether the money was in the oil or the ship, I first work out what a trader kept after paying every cost at market rates, including the hire of a ship. Whatever is left must come from the oil, since the ship was paid its full price. I then give the same trader a ship already held at about \$50,000 a day. The difference between the two is what the ship was worth. I do this for each month from July to January, test how low the true freight rate would have to be for the answer to change, and check the price gap and the freight against separate evidence.
+To find out whether the money was in the oil or the ship, I first work out what a trader kept after paying every cost at market rates, including the hire of a ship. Whatever is left must come from the oil, since the ship was paid its full price. I then give the same trader a ship already held at about \$50,000 a day. The difference between the two is what the ship was worth. I do this for each month from July to January, test how low the true freight rate would have to be for the answer to change, and check the freight and the price gap against separate evidence.
 
 The results describe a potential cargo under stated terms. What I call the ``margin'' is an estimate from offers and quotes, and not a profit that anyone is known to have made.
 
@@ -157,9 +157,6 @@ Not known & What any buyer paid for ships or insurance; whether offers became sa
 \caption{Where each number comes from. Reported numbers come from the press and are mostly unconfirmed by the companies.}
 \label{tab:status}
 \end{table}
-
-\subsection{Matching prices across the strait}
-Section~\ref{sec:pairs} compares prices for the same crude on each side of the strait. A pair enters that comparison if both prices come from the same seller for the same grade, the loading periods overlap, and the prices are no more than 14 days apart. I set these rules after I had seen most of the prices, so they sort the evidence and aren't a blind test. Benchmarks and pricing months are recorded for every pair but don't decide which ones pass, because no source states the pricing month. Pairs that fail are shown separately in Section~\ref{sec:loose}.
 
 \subsection{Turning quotes into dollars a barrel}
 A supertanker cargo is 270,000 tonnes, or 1.914 million barrels at 7.09 barrels a tonne. With a base cost of \$20.21 a tonne from the Gulf to China, one Worldscale point is worth \$0.0285 a barrel. I use that value for both routes. The outside rate is for loading at Mina Al Fahal in Oman \cite{td34}, a shorter voyage, so its base cost should be lower, but I found no published figure. If it were 5\% lower, which is my rough estimate from the Baltic's dollar earnings, extra freight would rise by less than \$1 a barrel on most dates and by \$1 to \$2 in late September and October. With outside price $P^{\text{out}}$, inside price $P^{\text{in}}$, insurance $I$, delay $D$, and Worldscale rates $W$, the price gap $G$, the extra freight $F$, and the amount left for the trader $L$ are
@@ -240,6 +237,76 @@ Some buyers never needed a ship. Vitol sold October Basrah Medium to Indian Oil 
 
 Having a ship also didn't make Iraqi oil the best use of it. The extra for going in was the same whatever the cargo, so loading at Basrah beat hiring the ship out at the published inside rate only when the oil itself left something. On these estimates it did from July to November and didn't in December and January. A trader with a ship would have done better in those two months to hire it out and leave the oil, provided that someone would pay the published rate.
 
+\section{Was the freight real?}\label{sec:deals}
+
+\subsection{The contested rate}
+The published rate for loading inside the Gulf was a panel's judgement for much of the year, because hardly any ships were being chartered on that route. Mercuria sued the Baltic Exchange over it and lost in December, but the judge also found that two senior Baltic managers had believed since early March that the data behind the rate did not represent the market \cite{mercuria}. He made no finding on the period after 3 July, which covers almost all of this study. The ship's part of the margin rests on this rate, so it needs checks that don't use it.
+
+\subsection{Nine reported ship deals}
+Five of the nine priced deals were reported to load inside the strait (Figure~\ref{fig:deals}). The two of 7 August came to \$9.3 to \$11.1 a barrel against a published \$8.3, which is the best support for the rate. They are weaker evidence than two deals sounds, because CNOOC's charter of the Angola Prosperity was still subject to final terms, Reliance's was only reported, and one owner, Sinokor, had both ships. The other three date from June and came to about \$4 to \$7. Five deals were quoted in dollars a day and need a trip length. I fit one on the 12 dates when the Baltic gave both units, which gives 50.7 days with an average error of \$0.26 a barrel.
+
+\figs{fig_deals.pdf}{Each ship marks the extra freight in a reported deal over loading outside the strait that day, and the black bar is the published difference between the two Baltic rates. June's three deals are shown as one rounded range, not at their exact rates, because two of the rates came only from the terminal.}{fig:deals}
+
+September's four deals can't test the rate. They range from $-$\$1.9 to \$15.7 against a published \$9.7 to \$11.0, and their sources don't say whether the ships loaded inside the strait. A negative figure suggests that at least one never crossed. I found no priced deal for loading inside after 22 September.
+
+\subsection{What the other reports say}
+Three reports put the cost near the published rate or above it. A trade source told Reuters in early July that lifting oil from inside the Gulf cost \$15 a barrel more than outside \cite{reuters15}, against an estimate here of about \$6 for freight and insurance that week. For early October the broker Poten put freight from the Gulf to the Far East at almost \$33 a barrel \cite{poten}, near the \$36 that the published rate gives. Bloomberg priced a 30-day voyage in December at about \$35 million for the ship and \$17 million for insurance \cite{bbgfeature}, and my inputs give about \$39 million and \$17 million. On the other side are Frontline's half and Chi and Ewald's third, which Section~\ref{sec:test} uses.
+
+The checks therefore fall into two groups. Reports on single voyages sit close to the published rate: August's two ships paid slightly more than it, and the figures from Poten and Bloomberg are about a tenth lower. Results averaged over a fleet, which include waiting, sit at half or below. September's deals can't test the rate, and December's price gap suggests that it was too high by then (Section~\ref{sec:december}). A trader who already had a ship near Basrah and didn't wait would be closer to the first group, where the ship leads clearly. One whose ship waited for weeks would be closer to the second, where the lead is narrow or gone.
+
+\section{Was the price gap real?}\label{sec:pairs}
+
+\subsection{Six matched pairs}
+The split depends on what the oil was worth outside the strait, and for most months that is a general report about similar crude. A stronger test is to find the same crude offered by the same seller on both sides. I count a pair if both prices come from the same seller for the same grade, the loading periods overlap, and the prices are no more than 14 days apart. I set this rule after I had seen most of the prices, so it sorts the evidence and isn't a blind test. Six pairs pass, from three occasions (Figure~\ref{fig:pairs} and Table~\ref{tab:pairs}). The gaps are similar, at \$18 to \$22, even though the price outside went from a premium of \$6 to \$7 in late August to a discount of \$8 to \$13 in December. They are also close to the average of \$21.6 behind the split.
+
+\figs{fig_pairs.pdf}{The labels give the quoted gap in \$ a barrel. September averages its three loading windows, and its outside prices are floors, so its gap is a minimum. Sources are in Table~\ref{tab:pairs}.}{fig:pairs}
+
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabularx}{\linewidth}{L{2.35cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+& Qatar, late August (one pair) & Iraq, September, Basrah Medium (three pairs, by loading window) & Iraq, December (two pairs, Basrah Medium and Heavy) \\
+\midrule
+Price outside & $+$6 to $+$7 & Small premiums, set as floor prices & Medium $-$8, Heavy $-$13 \\
+\addlinespace
+Price inside & $-$15, or ``up to'' 15 below in one report & Licensed source, not printed & Medium $-$29.20, Heavy $-$33 \\
+\addlinespace
+\textbf{Quoted gap} & \textbf{21 to 22} & \textbf{18 to 19, at least} & \textbf{Medium 21.2, Heavy 20} \\
+\midrule
+Offer or sale & Reported sales on both sides, unconfirmed & Tender floors outside, offers inside & Offers on both sides \\
+\addlinespace
+Grade & Land, Marine, and Al-Shaheen on both sides, but the mix differs by buyer & Same & Same within each pair \\
+\addlinespace
+Loading & Outside: tender for 1 to 15 October. Inside: October, from a tender covering September and October & Same dates in September & Inside: December. Outside: mid-December to early January \\
+\addlinespace
+Days between prices & Same week & 5 & 13 \\
+\addlinespace
+Effect of a one-month mismatch & About 2 to 5 & About 2 to 9 & About 1 to 2 \\
+\midrule
+Verdict & Usable with care. The only reported sales, but the loading dates and grades match only partly & Usable, with the largest pricing-month risk & The strongest evidence for Iraq, although both prices are offers \\
+\bottomrule
+\end{tabularx}
+\caption{The six price pairs, \$ a barrel against the benchmark. Sources are \cite{qatar,almodon,argusaug} for Qatar, \cite{floors,argussts} for September outside the strait, and \cite{btoday,decout} for December. A one-month mismatch means that one side is priced on the next month's Dubai, and its size comes from the Dubai curve in the days around the quotes.}
+\label{tab:pairs}
+\end{table}
+
+The Qatari pair is the only one made of sales. A Thai refiner and PetroChina took two million barrels each for transfer outside the strait, and Reliance took three million for loading inside it \cite{qatar,almodon}. Both reports repeat a Reuters story that I couldn't open, and one says the inside discount was ``up to'' \$15, so the gap could be smaller for some cargoes. September's outside prices are the lowest SOMO would accept in a tender near Oman \cite{floors,argussts}, and its inside offers come from a licensed source. December's prices were both published \cite{btoday,decout}, but both are offers, made 13 days apart, and a backlog of November loadings may have lowered the outside one.
+
+Pairs that fail the rule range from \$7 to \$34.5. October's headline gap is one of them, because no loading month was given for the outside price, and it falls to \$24.5 with the price of 23 October. The matched pairs are the better guide to what the location was usually worth.
+
+\subsection{The matched gaps against the cost of crossing}\label{sec:cost}
+In late August and September freight and ship insurance came to \$14 to \$18, against gaps of \$18 to \$22, so the crossing accounts for most of the difference in price (Figure~\ref{fig:gapcost}). With cargo cover or a second ship premium the cost rises to about \$20, which closes most of the space that was left. This agrees with the main result from separate prices, because a trader who paid market freight kept little of the gap.
+
+\figs{fig_gapcost.pdf}{The water is as wide as the estimated cost of crossing, \$ a barrel, with insurance at the middle quote, and the bridge is as long as the quoted price gap. From the low to the high quote, the cost runs from \$14 to \$18 in the first two rows, \$26 to \$31 in the third, and \$19 to \$24 in the last. September's gap is a minimum. Costs are for the China route with one war premium on the ship. September's use 28 August and 2 September, and the third row uses 19 November and 2 December, the dates of the quotes.}{fig:gapcost}
+
+Subtracting ship insurance from the matched gaps leaves the most that the difference in price could pay in extra freight, without using the published rate. Qatar's pair leaves \$14.5 to \$19.6, Iraq's September pairs the low to mid teens or more, and its December pairs \$8.8 to \$14.6. August's two ships fit inside the first with \$3 or more to spare. Kpler's estimate of about \$12 in mid-December \cite{kpler} falls in the middle of the last, though I read it second-hand and it may rest on the same Baltic rate.
+
+\subsection{Why December's gap fell short}\label{sec:december}
+In early December oil outside the strait was quoted at \$20 to \$21 more than oil inside, and crossing cost an estimated \$26 to \$31. Nobody hiring a ship should have crossed on those numbers, yet Iraq kept offering oil inside. Three explanations fit parts of the evidence.
+
+Buyers may have faced different costs. The published rate is what a trader without a ship would pay, and one with a ship on a long hire didn't pay it in cash. This explains why some oil could still move, but not why lifting it was worth more than hiring the ship out. The freight rate may also have been too high. With insurance and both oil prices taken as given, the gap closes only if the extra freight was \$8.8 to \$14.6 instead of \$19.5, so the published figure would have to be at least a third too high. Or ships were fixed later, since freight fell by \$7 by 15 December.
+
+The quotes can't show which it was. The shortfall is a sign that at least one quoted price probably couldn't be traded, and not proof that crossing lost money.
+
 \section{How much was really in the oil?}\label{sec:october}
 
 \subsection{The October offer under different terms}
@@ -306,77 +373,6 @@ Waiting is costly as well. A supertanker could earn almost \$900,000 a day outsi
 Iraq offered Basrah Medium at \$14 to \$16 below its benchmark for July \cite{jul30} and at \$25 to \$27 below for August \cite{k24}. Extra freight rose from \$4 a barrel in July to \$20 at the December offer. What was left in the oil followed a different path, because it depended mostly on how far Iraq cut its price and on what oil fetched outside (Figure~\ref{fig:split}). Leaving out one month at a time moves the average between \$1.1 and \$4.9. Appendix~\ref{app:checks} tests August against two real ships and delivered sales against their freight.
 
 \figs{fig_months.pdf}{Each barrel is as tall as the month's price gap, and the numbers are \$ a barrel for a trader who hires a ship at published rates, with one ship premium. The dashed boxes in December and January are the insurance and delay that the gap couldn't cover. The outside price is an estimate for August and that of a similar crude for July, October, and November. September includes the looser pairs of late that month.}{fig:split}
-
-\section{Was the price gap real?}\label{sec:pairs}
-
-\subsection{Six matched pairs}
-The split depends on what the oil was worth outside the strait, and for most months that is a general report about similar crude. A stronger test is to find the same crude offered by the same seller on both sides. Six pairs pass the matching rule, from three occasions when a Gulf producer priced the same crude on both sides within two weeks (Figure~\ref{fig:pairs} and Table~\ref{tab:pairs}). The gaps are similar, at \$18 to \$22, even though the price outside went from a premium of \$6 to \$7 in late August to a discount of \$8 to \$13 in December. They are also close to the average of \$21.6 behind the split.
-
-\figs{fig_pairs.pdf}{The labels give the quoted gap in \$ a barrel. September averages its three loading windows, and its outside prices are floors, so its gap is a minimum. Sources are in Table~\ref{tab:pairs}.}{fig:pairs}
-
-\begin{table}[htbp]\centering\footnotesize
-\begin{tabularx}{\linewidth}{L{2.35cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
-\toprule
-& Qatar, late August (one pair) & Iraq, September, Basrah Medium (three pairs, by loading window) & Iraq, December (two pairs, Basrah Medium and Heavy) \\
-\midrule
-Price outside & $+$6 to $+$7 & Small premiums, set as floor prices & Medium $-$8, Heavy $-$13 \\
-\addlinespace
-Price inside & $-$15, or ``up to'' 15 below in one report & Licensed source, not printed & Medium $-$29.20, Heavy $-$33 \\
-\addlinespace
-\textbf{Quoted gap} & \textbf{21 to 22} & \textbf{18 to 19, at least} & \textbf{Medium 21.2, Heavy 20} \\
-\midrule
-Offer or sale & Reported sales on both sides, unconfirmed & Tender floors outside, offers inside & Offers on both sides \\
-\addlinespace
-Grade & Land, Marine, and Al-Shaheen on both sides, but the mix differs by buyer & Same & Same within each pair \\
-\addlinespace
-Loading & Outside: tender for 1 to 15 October. Inside: October, from a tender covering September and October & Same dates in September & Inside: December. Outside: mid-December to early January \\
-\addlinespace
-Days between prices & Same week & 5 & 13 \\
-\addlinespace
-Effect of a one-month mismatch & About 2 to 5 & About 2 to 9 & About 1 to 2 \\
-\midrule
-Verdict & Usable with care. The only reported sales, but the loading dates and grades match only partly & Usable, with the largest pricing-month risk & The strongest evidence for Iraq, although both prices are offers \\
-\bottomrule
-\end{tabularx}
-\caption{The six price pairs, \$ a barrel against the benchmark. Sources are \cite{qatar,almodon,argusaug} for Qatar, \cite{floors,argussts} for September outside the strait, and \cite{btoday,decout} for December. A one-month mismatch means that one side is priced on the next month's Dubai, and its size comes from the Dubai curve in the days around the quotes.}
-\label{tab:pairs}
-\end{table}
-
-The Qatari pair is the only one made of sales. A Thai refiner and PetroChina took two million barrels each for transfer outside the strait, and Reliance took three million for loading inside it \cite{qatar,almodon}. Both reports repeat a Reuters story that I couldn't open, and one says the inside discount was ``up to'' \$15, so the gap could be smaller for some cargoes. September's outside prices are the lowest SOMO would accept in a tender near Oman \cite{floors,argussts}, and its inside offers come from a licensed source. December's prices were both published \cite{btoday,decout}, but both are offers, made 13 days apart, and a backlog of November loadings may have lowered the outside one.
-
-\subsection{Pairs that fail the rule}\label{sec:loose}
-The rejected pairs range from \$7 to \$34.5. Iraq's gap was about \$7 in July and \$22 in August, where the outside price is a similar crude or an estimate, \$24 to \$28 in late September, where it was up to three weeks old, and about \$15 in January, where the offers were three weeks apart. An August pair for Abu Dhabi has no gap because its two prices were for different months. October's \$34.5 is among them too, since no loading month was given for the outside price, and it falls to \$24.5 with the price of 23 October. The matched pairs are the better guide to what the location was usually worth.
-
-\subsection{The matched gaps against the cost of crossing}\label{sec:cost}
-In late August and September freight and ship insurance came to \$14 to \$18, against gaps of \$18 to \$22, so the crossing accounts for most of the difference in price (Figure~\ref{fig:gapcost}). With cargo cover or a second ship premium the cost rises to about \$20, which closes most of the space that was left. This agrees with the main result from separate prices, because a trader who paid market freight kept little of the gap.
-
-\figs{fig_gapcost.pdf}{The water is as wide as the estimated cost of crossing, \$ a barrel, with insurance at the middle quote, and the bridge is as long as the quoted price gap. From the low to the high quote, the cost runs from \$14 to \$18 in the first two rows, \$26 to \$31 in the third, and \$19 to \$24 in the last. September's gap is a minimum. Costs are for the China route with one war premium on the ship. September's use 28 August and 2 September, and the third row uses 19 November and 2 December, the dates of the quotes.}{fig:gapcost}
-
-December looks different at first. On the days when Iraq made its offers, published freight had jumped to almost \$20, and the estimated cost exceeded the gap by \$5 to \$11. By 15 December freight had fallen by \$7 and the two were roughly equal. A one-month mismatch in pricing could turn the comparison for September, for Qatar at the low end, and for mid-December, but it couldn't close the shortfall at the costs of 2 December.
-
-\section{Was the freight real?}\label{sec:deals}
-
-\subsection{The contested rate}
-The published rate for loading inside the Gulf was a panel's judgement for much of the year, because hardly any ships were being chartered on that route. Mercuria sued the Baltic Exchange over it and lost in December, but the judge also found that two senior Baltic managers had believed since early March that the data behind the rate did not represent the market \cite{mercuria}. He made no finding on the period after 3 July, which covers almost all of this study. The ship's part of the margin rests on this rate, so it needs checks that don't use it.
-
-\subsection{Nine reported ship deals}
-Five of the nine priced deals were reported to load inside the strait (Figure~\ref{fig:deals}). The two of 7 August came to \$9.3 to \$11.1 a barrel against a published \$8.3, which is the best support for the rate. They are weaker evidence than two deals sounds, because CNOOC's charter of the Angola Prosperity was still subject to final terms, Reliance's was only reported, and one owner, Sinokor, had both ships. The other three date from June and came to about \$4 to \$7. Five deals were quoted in dollars a day and need a trip length. I fit one on the 12 dates when the Baltic gave both units, which gives 50.7 days with an average error of \$0.26 a barrel.
-
-\figs{fig_deals.pdf}{Each ship marks the extra freight in a reported deal over loading outside the strait that day, and the black bar is the published difference between the two Baltic rates. June's three deals are shown as one rounded range, not at their exact rates, because two of the rates came only from the terminal.}{fig:deals}
-
-September's four deals can't test the rate. They range from $-$\$1.9 to \$15.7 against a published \$9.7 to \$11.0, and their sources don't say whether the ships loaded inside the strait. A negative figure suggests that at least one never crossed. I found no priced deal for loading inside after 22 September.
-
-\subsection{What the gap leaves for freight}
-Subtracting ship insurance from the matched gaps leaves the most that the difference in price could pay in extra freight, without using the published rate. Qatar's pair leaves \$14.5 to \$19.6, Iraq's September pairs the low to mid teens or more, and its December pairs \$8.8 to \$14.6. August's two ships fit inside the first with \$3 or more to spare. Kpler's estimate of about \$12 in mid-December \cite{kpler} falls in the middle of the last, though I read it second-hand and it may rest on the same Baltic rate.
-
-Other reports disagree. A trade source told Reuters in early July that lifting oil from inside the Gulf cost \$15 a barrel more than outside \cite{reuters15}, against my estimate of about \$6 for freight and insurance that week. For early October the broker Poten put freight from the Gulf to the Far East at almost \$33 a barrel \cite{poten}, near the \$36 that the published rate gives. Bloomberg priced a 30-day voyage in December at about \$35 million for the ship and \$17 million for insurance \cite{bbgfeature}, and my inputs give about \$39 million and \$17 million. On the other side are Frontline's half and Chi and Ewald's third, which Section~\ref{sec:test} uses.
-
-\subsection{Why December's gap fell short}\label{sec:december}
-In early December oil outside the strait was quoted at \$20 to \$21 more than oil inside, and crossing cost an estimated \$26 to \$31. Nobody hiring a ship should have crossed on those numbers, yet Iraq kept offering oil inside. Three explanations fit parts of the evidence.
-
-Buyers may have faced different costs. The published rate is what a trader without a ship would pay, and one with a ship on a long hire didn't pay it in cash. This explains why some oil could still move, but not why lifting it was worth more than hiring the ship out. The freight rate may also have been too high. With insurance and both oil prices taken as given, the gap closes only if the extra freight was \$8.8 to \$14.6 instead of \$19.5, so the published figure would have to be at least a third too high. Or ships were fixed later, since freight fell by \$7 by 15 December.
-
-The quotes can't show which it was. The shortfall is a sign that at least one quoted price probably couldn't be traded, and not proof that crossing lost money.
 
 \section{What the evidence can't show}\label{sec:limits}
 
