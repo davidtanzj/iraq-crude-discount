@@ -40,13 +40,16 @@ def october():
 def months(o):
     return o[o.load >= '2026-07'].groupby('load')[['gap','freight','insurance','delay','left']].mean()
 
+def insurance_cases(x):
+    """$ a barrel of war cover on each offer, under each insurance arrangement."""
+    i, c, h = x.insurance, x.cargo_cover, x.ins_high
+    return {'One ship premium, 50% rebate':.5*i,'One ship premium, middle quote':i,'One ship premium, top quote':h,'Ship with 50% rebate, plus cargo cover':.5*i+c,
+     'Ship and cargo cover, middle quote':i+c,'Two ship premiums, middle quote':2*i,'Ship and cargo cover, top quote':h+h/i*c,'Two ship premiums and cargo cover':2*i+c}
+
 def arrangements(o):
     """July to January average under each insurance arrangement."""
-    x = o[o.load >= '2026-07']; i, c, h = x.insurance, x.cargo_cover, x.ins_high
-    A = {'One ship premium, 50% rebate':.5*i,'One ship premium, middle quote':i,'One ship premium, top quote':h,'Ship with 50% rebate, plus cargo cover':.5*i+c,
-     'Ship and cargo cover, middle quote':i+c,'Two ship premiums, middle quote':2*i,'Ship and cargo cover, top quote':h+h/i*c,'Two ship premiums and cargo cover':2*i+c}
-    R = []
-    for n, s in A.items():
+    x = o[o.load >= '2026-07']; R = []
+    for n, s in insurance_cases(x).items():
         g = x.assign(s=s).groupby('load')[['gap','freight','s','delay']].mean()
         R.append(dict(arrangement=n, insurance=g.s.mean(), left=(g.gap-g.freight-g.s-g.delay).mean(), months_freight_larger=int((g.freight > g.s).sum())))
     return pd.DataFrame(R)
