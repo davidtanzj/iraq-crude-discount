@@ -15,12 +15,12 @@ The full report is [here](report/IraqCrude_DiscountMargin_Report.pdf).
 | `code/margin.py` | What was left on each offer, and under each set of terms |
 | `code/oil_or_ship.py` | The margin split into oil and ship, and the test against lower freight rates |
 | `code/crossing.py` | Ship deals against published freight, and price pairs against the cost of crossing |
-| `code/charts.py`, `code/story_charts.py` | The charts |
+| `code/story_charts.py` | The charts |
 | `results/` | Rounded results |
 | `geo/` | Country outlines from Natural Earth (public domain) |
 
 ## Data
 
-Some prices come from a licensed terminal and are not included, so `margin.py`, `crossing.py`, `oil_or_ship.py`, and `charts.py` won't run without them. The top of `code/inputs.py` lists the files they need. Every public source is listed in the report's appendix.
+Some prices come from a licensed terminal and are not included, so `margin.py`, `crossing.py`, and `oil_or_ship.py` won't run without them. The top of `code/inputs.py` lists the files they need. Every public source is listed in the report's appendix.
 
-To run it with those files in `private/`: `pip install pandas matplotlib`, then `python code/margin.py`, `python code/crossing.py`, `python code/oil_or_ship.py`, `python code/charts.py`, and `python code/story_charts.py`. The charts use the Latin Modern fonts.
+To run it with those files in `private/`: `pip install pandas matplotlib`, then `python code/margin.py`, `python code/crossing.py`, `python code/oil_or_ship.py`, and `python code/story_charts.py`. The charts use the Latin Modern fonts.
