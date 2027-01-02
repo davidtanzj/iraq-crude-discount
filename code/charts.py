@@ -1,4 +1,4 @@
-"""Three charts drawn from the results: ship deals, what each offer could pay for the crossing, and the price gap against the cost."""
+"""Two charts drawn from the results: ship deals, and the price gap against the cost."""
 from crossing import *
 import glob, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -9,7 +9,7 @@ for f in glob.glob('/usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.
 BL,GO,RE,INK,MU,GR='#2F5D4A','#D9C296','#B5474A','#1F1F1F','#6B6B6B','#E6E6E6'
 B=dict(fontfamily='LM Roman Demi 10')
 plt.rcParams.update({'font.family':'LM Roman 10','font.size':11,'pdf.fonttype':3,'text.color':INK,'axes.labelcolor':INK,'xtick.color':INK,'ytick.color':MU,'axes.edgecolor':MU,'axes.spines.top':False,'axes.spines.right':False,'axes.unicode_minus':False})
-TITLES={'fig_deals':'Nine ship deals against published rates','fig_ceiling':"What Iraq's discount could pay for the crossing",'fig_gapcost':'Price gap across Hormuz against the cost of crossing'}
+TITLES={'fig_deals':'Nine ship deals against published rates','fig_gapcost':'Price gap across Hormuz against the cost of crossing'}
 def title(fig,n):
     """Bold title, centred over the plot, above the legend if there is one."""
     if n not in TITLES: return
@@ -34,23 +34,6 @@ def f_deals():
         c=BL if r.loaded_inside else '#A9C4B5'; e=(r.extra_low+r.extra_high)/2; ax.plot([r.published,e],[yy,yy],color='#D0D0D0',lw=4,zorder=1); ax.plot(e,yy,'o',ms=10,color=c,mec='white'); ax.plot([r.published]*2,[yy-.32,yy+.32],color=INK,lw=2.2)
     ax.set_yticks([top]+list(y),['June, three deals']+[f"{pd.Timestamp(r.date).strftime('%-d %b')}  {r.ship}" for r in d.itertuples()],fontsize=9.5); ax.axvline(0,color=MU,lw=.8); ax.set_xlabel('Extra freight, $ a barrel'); grid(ax,'x')
     ax.legend(handles=[Line2D([],[],marker='o',ls='',ms=9,color=BL,label='Reported to load inside'),Line2D([],[],marker='o',ls='',ms=9,color='#A9C4B5',label='Loading port unclear'),Line2D([],[],color=INK,lw=2.2,label='Published rate')],frameon=False,ncol=3,loc='upper center',bbox_to_anchor=(.5,1.15),fontsize=9.6); save(fig,'fig_deals')
-def could_pay(o):
-    """Gap less insurance and delay, under three insurance arrangements, for the offers whose prices were public."""
-    o=o[(o.load!='2026-07')|(o.window=='Jul 1-10')]; b=o.gap-o.delay-o.insurance; x=o.assign(one=b,with_cargo=b-o.cargo_cover,two=b-o.insurance).groupby('load')[['one','with_cargo','two']]
-    lo,hi=x.min(),x.max(); return pd.DataFrame({c:list(zip(lo[c],hi[c])) for c in lo},index=lo.index)
-def f_ceiling():
-    """What the offers with public prices could pay for the crossing under three insurance arrangements, beside evidence that doesn't use the published inside rate."""
-    K=could_pay(windows()); fig,ax=plt.subplots(figsize=(7.2,4.1)); EV_=[(4,7,None),(9.3,11.1,None),(21,24,'Broker shuttle\nquote'),(12,12,'Kpler')]
-    for k,(g_,(a_,b_,l_)) in enumerate(zip(['2026-07','2026-08','2026-10','2026-12'],EV_)):
-        for n_,(z,c) in enumerate(((K.loc[g_,'one'],RE),(K.loc[g_,'with_cargo'],GO),(K.loc[g_,'two'],'#E3BDBC'))):
-            m=sum(z)/2; h=max(z[1]-z[0],.7); ax.bar(k-.34+.19*n_,h,.18,bottom=m-h/2,color=c)
-        c=BL
-        if b_>a_: ax.plot([k+.27]*2,[a_,b_],color=c,lw=9 if l_ is None else 5,solid_capstyle='butt')
-        else: ax.plot(k+.27,a_,'D',ms=8,color=c,mec='white')
-        if l_: ax.text(k+.27+(.1 if k==2 else 0),(a_+b_)/2 if k==2 else a_-1,l_,ha='left' if k==2 else 'center',va='center' if k==2 else 'top',fontsize=9)
-    ax.axhline(0,color=MU,lw=.8); ax.set_ylim(0,31); ax.set_xlim(-.6,3.6); ax.set_xticks(range(4),['Early July','August','October','December']); ax.set_xlabel('Offer, by loading month'); ax.set_ylabel('Extra freight, $ a barrel'); grid(ax)
-    H=[Patch(fc=RE,label='Could pay, one ship premium'),Patch(fc=GO,label='Could pay, ship and cargo cover'),Patch(fc='#E3BDBC',label='Could pay, two ship premiums'),Patch(fc=BL,label='Reported deals or outside estimate')]
-    ax.legend(handles=H,frameon=False,ncol=2,loc='upper center',bbox_to_anchor=(.5,1.2),fontsize=9.6); save(fig,'fig_ceiling')
 def f_gapcost(n='fig_gapcost',h=4.1):
     """Quoted gap beside extra freight plus one war premium on the ship at the low, middle, and high quote."""
     C_=gap_against_cost(windows())
@@ -63,4 +46,4 @@ def f_gapcost(n='fig_gapcost',h=4.1):
     ax.set_xticks(range(4),['Qatar,\nlate August','Iraq,\nSeptember','Iraq, December\n(costs to 2 Dec)','Iraq, December\n(costs on 15 Dec)']); ax.set_ylabel('$ a barrel'); ax.set_xlabel('One war premium on the ship, no cover for the cargo',labelpad=8); ax.set_ylim(0,34); grid(ax)
     ax.legend(handles=[Patch(fc='#4A4A4A',label='Quoted price gap'),Patch(fc=BL,label='Extra freight, published'),Patch(fc=GO,label='Insurance, low quote'),Patch(fc=LS,label='Insurance, up to the high quote'),Line2D([],[],color=INK,lw=2,label='Cost at the middle quote')],frameon=False,ncol=2 if h<5 else 3,loc='upper center',bbox_to_anchor=(.5,1.26 if h<5 else 1.14),fontsize=9.6); save(fig,n)
 if __name__=='__main__':
-    f_deals(); f_ceiling(); f_gapcost()
+    f_deals(); f_gapcost()

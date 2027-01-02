@@ -64,7 +64,7 @@ def months():
         ax.add_patch(Polygon(S,fill=False,ec=INK,lw=2)); left=g.left; top=H
         if left<0: ax.add_patch(Rectangle((i-w,H+.35),2*w,-left,fc=IN,ec=INK,lw=1.3,ls=(0,(4,2)))); ax.text(i,H+.35-left/2,'over',ha='center',va='center',fontsize=12.5); top=H-left+.35
         ax.text(i,top+.9,(f'${left:.{d}f} left' if left>=0 else f'${-left:.{d}f} short'),ha='center',color=LE,fontsize=15,**B); ax.text(i,-1.1,f'{l}',ha='center',va='top')
-    for j,(t,c) in enumerate((('Extra freight',FR),('Insurance and delay',IN),('Left for the trader',LE))):
+    for j,(t,c) in enumerate((('Extra freight',FR),('Insurance and delay',IN),('Left in the oil',LE))):
         X=(1.2,2.5,4.2)[j]; ax.add_patch(Rectangle((X,-8.6),.13,1.5,fc=c)); ax.text(X+.18,-7.9,t,va='center',fontsize=13)
     ax.set_xlim(-.55,6.55); ax.set_ylim(-9.2,38.5); out(fig,'fig_months')
 
