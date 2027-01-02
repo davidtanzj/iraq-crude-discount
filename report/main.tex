@@ -87,7 +87,7 @@ Anyone reading that number thinks first of the oil. Bloomberg called it a once-i
 \figs{fig_map.pdf}{The October offer, with the outside price of late September. The route is a sketch. The bar is for a trader who hires a ship at published freight, with one war premium on the ship and matched pricing months. October was the oil's best month, and a trader who already had a ship would have kept about \$34 more. The source for the outside price gives no loading month.}{fig:map}
 
 \subsection{Question and approach}
-To find out whether the money was in the oil or the ship, I first work out what a trader kept after paying every cost at market rates, including the hire of a ship. Whatever is left must come from the oil, since the ship was paid its full price. I then give the same trader a ship already held at about \$50,000 a day. The difference between the two is what the ship was worth. I do this for each month from July to January, test how low the true freight rate would have to be for the answer to change, and check the freight and the price gap against separate evidence.
+To find out whether the money was in the oil or the ship, I first work out what a trader kept after paying every cost at market rates, including the hire of a ship. Whatever is left must come from the oil, since the ship was paid its full price. I then give the same trader a ship already held at about \$50,000 a day. The difference between the two is what the ship was worth. I do this for each month from July to January, test how low the true freight rate would have to be for the answer to change, and check the freight and the price gap against separate evidence. Section~\ref{sec:duration} then asks how long a closure has to last before a ship pays for itself.
 
 The results describe a potential cargo under stated terms. What I call the ``margin'' is an estimate from offers and quotes, and not a profit that anyone is known to have made.
 
@@ -124,8 +124,8 @@ Data & Pulled & Used & Detail \\
 Bloomberg price series & 29 & 11 & Official prices to Asia for Iraq and Saudi Arabia; Dubai swaps and Brent futures, months 1 to 3; Oman futures; supertanker earnings \\
 Bloomberg news stories & 27 & 21 & March to December 2026; offers, tenders, ship charters, and shuttle pay \\
 Research and news notes & 3 & 2 & Read on the terminal, saved as summaries \\
-Public news stories & 71 & 59 & Reuters, Argus, S\&P Global, Seatrade, and others \\
-Industry pages & 14 & 14 & Baltic Exchange, S\&P Global, Signal, Kpler, Fearnleys, Hunter Group, and insurance quotes \\
+Public news stories & 76 & 64 & Reuters, Argus, S\&P Global, Seatrade, and others \\
+Industry pages & 21 & 21 & Baltic Exchange, S\&P Global, Signal, Kpler, shipbrokers, shipowners' results, and insurance quotes \\
 \midrule
 Iraqi offers & 24 & 21 & 20 inside the strait and 4 outside, one of them without a price; the two for May are not used, and the rest give 15 loading windows for Basrah Medium \\
 Reported sales & 15 & 15 & 10 delivered to the buyer, 3 inside, 1 outside, 1 unclear \\
@@ -349,6 +349,34 @@ Iraq offered Basrah Medium at \$14 to \$16 below its benchmark for July \cite{ju
 \figs{fig_months.pdf}{Each barrel is as tall as the month's price gap, and the numbers are \$ a barrel for a trader who hires a ship at published rates, with one ship premium. The dashed boxes in December and January are the insurance and delay that the gap couldn't cover. The outside price is an estimate for August and that of a similar crude for July, October, and November. September includes the looser pairs of late that month.}{fig:split}
 
 \FloatBarrier
+\section{How long would the closure have to last?}\label{sec:duration}
+A ship is worth having only while the disruption lasts. Anyone who sees a discount like this again therefore has to judge how long that will be, and the useful number is how long a ship takes to pay for itself (Table~\ref{tab:payback}). The margins below are averages over the crisis, which nobody knew when the ships had to be found, so they show what a closure would need to be and not what anyone should have expected.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{L{4.1cm}L{3.6cm}L{3.3cm}L{3.7cm}}
+\toprule
+Who takes on the ship & What it costs & Paid back, main case & Paid back, harder terms \\
+\midrule
+Iraq, buying a ship to shuttle its own oil & \$200 million & Seven crossings, 14 weeks & Twelve crossings, 24 weeks \\
+\addlinespace
+A trader, hiring for a year & \$43.8 million, at \$120,000 a day & One cargo, 7 weeks & Two cargoes, 14 to 15 weeks \\
+\bottomrule
+\end{tabular}
+\caption{How long a ship takes to pay for itself at average July to January margins, if it is worth nothing once the closure ends. Harder terms are a second war premium, and for the trader also half the published freight. A shuttle takes 14 days a visit and a trader's voyage 51.}
+\label{tab:payback}
+\end{table}
+
+Iraq's own case is the clearest, because it doesn't use the disputed freight rate. A seller with a ship can load at Basrah, sell outside the strait, and keep the gap of \$21.6 a barrel less insurance, or about \$29 million a crossing. Iraq moved in that direction. In September it sought to hire at least two supertankers for 180 days, and its buyers were reported to have bought others, while one supertanker sold for a record of about \$200 million \cite{iraqships}. In October it took its first cargo through the strait itself \cite{iraqfirst}. The estimate leaves out crew, upkeep, and waiting to transfer the oil. Shuttles also took 25 days a visit in August and not 14 \cite{brs}, which would stretch seven crossings to almost six months, and the gap would narrow as more oil was sold outside.
+
+A trader could still hire a supertanker for a year at \$110,000 to \$120,000 a day between April and July, months into the war \cite{fro2,hunterq1}. An average cargo from inside the strait brought in about \$52 million before the hire, more than the whole year's bill, and \$40 million at half the published freight. I don't know how many ships were on offer at those rates, and the contract would have to allow the strait, because owners can probably refuse it under standard war clauses \cite{spb}. Refiners made a shorter bet. Several in India bought Iraqi crude at Basrah and looked for their own ships around 1 October \cite{indiafob}, while on 23 October another, HPCL, said that it was weighing almost everything on a delivered basis \cite{hpcl}.
+
+Payback time can't say whether the disruption will last that long. In April 2020, when traders rushed to store oil at sea, a year's hire cost \$80,000 a day against a spot rate of \$238,818 \cite{weber}. At that rate the ship would have paid for itself in four months, but rates fell within a quarter, and ships earning what DHT's did \cite{dht} would have covered only 55\% of the year. After three months that hire looked much like one agreed in July 2026 (Figure~\ref{fig:shocks}).
+
+\figs{fig_shocks.pdf}{Earnings as a share of a full year's hire. The 2020 line uses \$80,000 a day and DHT's average spot earnings by quarter. The 2026 line uses \$110,000, the first-year rate on two longer hires that Frontline agreed in July, and Frontline's own spot earnings \cite{fro2,fro3}. Its last point counts only the 68\% of fourth-quarter days already booked.}{fig:shocks}
+
+Hiring for a year isn't a free gain in general either. On 25 dates from 2015 to 2025 the ships went on to earn more than the hire 13 times, and the average difference was under \$1,000 a day (Appendix~\ref{app:hires}). A long hire pays for someone who expects a disruption to outlast what the hire already assumes, and only when ships are what is scarce. On Russian crude in March 2023 about half of the discount went to buyers with bargaining power and not to shipping \cite{kilian}, so a customer would have been worth more there than a ship.
+
+\FloatBarrier
 \section{What the evidence can't show}\label{sec:limits}
 
 \subsection{Who ended up with the money}
@@ -362,7 +390,7 @@ Iraq's \$35 discount looked like a chance to buy cheap oil, but at published fre
 
 The two belong to one story, because Iraq cut its price to get ships to come and the largest share of the cut went on freight. The oil's \$3 was also the fragile part, since a second war premium or cover for the cargo would have removed it. The ship's part depends on the published rate, and in the main case it stays ahead unless ships really earned less than about 45\% of it. Reports of actual earnings run from a third to a half, so the charter contract for one ship that loaded at Basrah would settle more than any further oil price.
 
-A trader who sees a discount like this one should therefore ask about ships before oil. A deep price cut is a reason to price the ship first, because in this crisis most of the estimated margin lay with whoever already had one at a low fixed hire.
+A trader who sees a discount like this one should therefore ask about ships before oil. A deep price cut is a reason to price the ship first, because in this crisis most of the estimated margin lay with whoever already had one at a low fixed hire. The next question is how long the disruption will last. At these margins a \$200 million ship of Iraq's own would have paid for itself in about seven crossings, or 14 weeks, and in April 2020 a year's hire never did.
 
 {\footnotesize\setlength{\parskip}{0pt}\input{references}}
 
@@ -432,13 +460,16 @@ Verdict & Usable with care. The only reported sales, but the loading dates and g
 \label{tab:pairs}
 \end{table}
 
+\subsection{Past one-year hires}\label{app:hires}
+The test in Section~\ref{sec:duration} compares one-year supertanker hires quoted by Charles R. Weber \cite{weber} and Fearnleys \cite{fearn} with DHT's average spot earnings over the next four quarters \cite{dht}. The dates are those of the weekly reports I could open, from February 2015 to January 2025, so they are unevenly spaced and many of the years overlap. Hires made in 2015, 2019, 2022, and 2023 mostly paid, and those made in 2016, 2017, 2020, and 2021 lost. Three of the quarters are worked out from annual or nine-month averages, and the first quarter of 2019 is the rate on the 67\% of days booked by early February. DHT is one fleet, so its earnings may differ from what a hired ship would have made.
+
 \subsection{Conflicts between sources}
 Reuters described Iraq's July discounts as set against its official selling prices \cite{jul30}, and Argus said the same of August's \cite{argusosp}, while the reports I use set them against the benchmark. The choice hardly matters in July. If Argus is right, August's gap would be several dollars wider and the oil's part larger. Iraq's revenue favours the benchmark reading. SOMO reported August exports of 73.7 million barrels by grade \cite{somo}, which at the offered discounts \cite{k24} gives about \$63 a barrel, and the oil ministry's revenue of about \$4.5 billion \cite{ministry} comes to about \$61. The later offers are explicitly set against destination benchmarks \cite{shafaqoct,btoday}.
 
 Iraq's exports recovered while its discounts were deep. They rose sharply in August \cite{exports}, and its southern ports shipped 108 million barrels in November \cite{november}. Permission to transit improved in the same weeks, so these data can't say how much the discount contributed.
 
 \section{Sources}
-Quotation marks show a headline, and links open the page. The Bloomberg table gives headlines, reworded where a headline contained a price or a rate. In the other tables, entries without quotation marks describe pages whose exact headline I did not record. All dates are 2026.
+Quotation marks show a headline, and links open the page. The Bloomberg table gives headlines, reworded where a headline contained a price or a rate. In the other tables, entries without quotation marks describe pages whose exact headline I did not record. Dates are 2026 unless a year is given.
 
 \subsection{Bloomberg news}
 Twenty-seven stories were pulled from the terminal and 21 were used. Three further items were read on the terminal and kept as short notes. They are Reuters on the Reliance charter (7 August), JPMorgan on COSCO Shipping Energy (released 18 November), and UBS on ADNOC Logistics (released 8 December, not used).
@@ -450,7 +481,7 @@ Twenty-seven stories were pulled from the terminal and 21 were used. Three furth
 \end{longtable}}
 
 \subsection{Public news}
-Seventy-one stories are listed and 59 were used.
+Seventy-six stories are listed and 64 were used.
 
 {\footnotesize\setlength{\LTpre}{6pt}\setlength{\LTpost}{0pt}\renewcommand{\arraystretch}{0.93}\begin{longtable}{L{1.2cm}L{3.3cm}L{6.4cm}L{3.5cm}}
 \toprule Date & Source & Story & Used for \\ \midrule \endhead
