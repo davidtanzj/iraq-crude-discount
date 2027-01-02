@@ -10,46 +10,45 @@
 \begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
 \begin{center}\Large\bfseries Summary\end{center}
 
-{\large Iraq offered its oil at \$34.50 a barrel below the benchmark. How much of that could a trader keep after getting it out?\par}
+{\large Iraq offered its oil at up to \$34.50 a barrel below the benchmark. The oil looked cheap, but most of the margin was in having a ship.\par}
 \vfill
 
-\sumhead{How the trade works}
+\sumhead{How a discount on oil ended up in the ship}
 \begin{center}
 \begin{tikzpicture}[font=\small,>={Stealth[length=2.6mm]},
-  bx/.style={draw,line width=0.8pt,rounded corners=2pt,align=center,minimum width=4.1cm,minimum height=1.75cm}]
-  \node[bx] (a) at (0,0) {\textbf{1. Buy inside}\\the Strait of Hormuz\\at \$34.50 off};
-  \node[bx,draw=sfreight] (b) at (5.6,0) {\textbf{2. Bring it out}\\extra freight \$11.6\\insurance, delay \$7.5};
-  \node[bx,draw=sleft] (c) at (11.2,0) {\textbf{3. Sell outside}\\near the benchmark\\\textcolor{sleft}{\textbf{about \$15.5 left}}};
+  bx/.style={draw,line width=0.8pt,rounded corners=2pt,align=center,minimum width=4.3cm,minimum height=1.75cm}]
+  \node[bx] (a) at (0,0) {\textbf{1. War disrupts Hormuz}\\few ships will go in,\\so freight soars};
+  \node[bx,draw=sleft] (b) at (5.7,0) {\textbf{2. Iraq cuts its price}\\so that buyers can\\afford the freight};
+  \node[bx,draw=sfreight] (c) at (11.4,0) {\textbf{3. Most goes on freight}\\which a trader who already\\has a ship can keep};
   \draw[->,thick] (a) -- (b); \draw[->,thick] (b) -- (c);
 \end{tikzpicture}
 \end{center}
 \vfill
 
-\sumhead{What was left if one term changed, \$ a barrel}
+\sumhead{Estimated margin on the same oil, \$ a barrel, July to January average}
 \begin{center}
-\begin{tikzpicture}[font=\small,x=0.5cm,y=0.68cm]
-  \foreach \y/\v/\l/\t/\c in {
-    0/15.5/15.5/{October offer, main case}/sleft,
-    1/10/About 10/{Bought and sold on prices a month apart}/ssand,
-    2/9.5/9.5/{Oil insured as well as the ship}/ssand,
-    3/8.6/8.6/{Ship insurance paid twice}/ssand,
-    4/0/{About 0 ($-$0.3)}/{Priced on 23 October instead}/ssand}{
-    \fill[\c] (0,-\y-0.29) rectangle (\v,-\y+0.29);
-    \node[left] at (-0.2,-\y) {\t};
-    \node[right] at (\v+0.1,-\y) {\l};}
-  \draw (0,0.5) -- (0,-4.5);
+\begin{tikzpicture}[font=\small,x=0.4cm,y=0.95cm]
+  \fill[sleft] (0,-0.32) rectangle (3.2,0.32);
+  \node[right] at (3.4,0) {\textbf{3}};
+  \node[left,align=right] at (-0.3,0) {Trader who hires a ship};
+  \fill[sleft] (0,-1.32) rectangle (3.2,-0.68);
+  \fill[sfreight] (3.2,-1.32) rectangle (25.7,-0.68);
+  \node[white] at (1.6,-1) {\textbf{3}}; \node[white] at (14.45,-1) {\textbf{23 from the ship}};
+  \node[right] at (25.9,-1) {\textbf{26}};
+  \node[left,align=right] at (-0.3,-1) {Trader who already has one};
+  \draw (0,0.5) -- (0,-1.5);
 \end{tikzpicture}
 \end{center}
 \vfill
 
 \sumhead{What I found}\vspace{3pt}
-\sumrow{sleft}{\$30m}{The October offer could leave this much on one supertanker cargo, but only on favourable terms that no report confirms.}
+\sumrow{sfreight}{7 of 7}{At published rates the ship gave more than the oil in every month. In December and January the oil lost money on its own.}
 \vspace{11pt}
-\sumrow{sleft}{\$3.2}{This was the average left per barrel from July to January. Insurance terms alone move it from a \$6.4 gain to a \$7.9 loss.}
+\sumrow{sfreight}{45\%}{The ship stays ahead unless ships really earned less than this share of the published rate. Reports of actual earnings run from a third to a half.}
 \vspace{11pt}
-\sumrow{sfreight}{\$18 to \$22}{When the same crude was priced on both sides of the strait, the gap was this wide, well below \$34.50. In late summer the cost of crossing explained most of it.}
+\sumrow{sfreight}{\$673,000}{This is what one company was owed a day for each of two supertankers that it hired at about \$52,000. Part is disputed and unpaid.}
 \vfill
 
-\textbf{Main caution.} These are estimates from offers and quoted costs. They can't show what anyone actually earned.\par
+\textbf{Main caution.} These are estimates at published freight rates, for a trader with a ship at \$50,000 a day. They can't show what anyone actually earned.\par
 \endgroup
 \clearpage
