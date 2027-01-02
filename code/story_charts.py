@@ -77,39 +77,90 @@ def pairs():
         ax.plot([0,1],[a,b],'-o',color=c,lw=3,ms=11); ax.text(1.04,b+{'21 to 22':1.1,'18 to 19':-.9}.get(g,0),f"{t}\n{'at least ' if g=='18 to 19' else ''}${g}",color=c,va='center',linespacing=1.05,fontsize=12.5,**B)
     ax.axhline(0,color=MU,lw=1); ax.set_xticks([0,1],['Inside','Outside'],fontsize=15); ax.set_xlim(-.12,1.03); ax.set_ylim(-38,11); ax.set_ylabel('$ a barrel against the benchmark'); ax.tick_params(length=0)
     ax.spines[['top','right','bottom']].set_visible(False); ax.grid(axis='y',color='#E6E6E6'); ax.set_axisbelow(True); fig.subplots_adjust(left=.27,right=.73); out(fig,'fig_pairs')
+from matplotlib.colors import LinearSegmentedColormap as LC
+def grad(ax,poly,c0,c1,vertical=False,z=1):
+    P=Polygon(poly,fc='none',ec='none'); ax.add_patch(P); a,b=poly.min(0),poly.max(0); g=np.linspace(0,1,500)
+    im=ax.imshow(g[:,None] if vertical else g[None],extent=(a[0],b[0],a[1],b[1]),origin='lower',aspect='auto',cmap=LC.from_list('g',[c0,c1]),zorder=z,interpolation='bicubic'); im.set_clip_path(P)
+def smooth(y,n=400):
+    "Monotone cubic through the monthly values, so the curve never passes beyond them."
+    x=np.arange(len(y)); h=np.diff(y); m=np.zeros(len(y)); m[1:-1]=[0 if a*b<=0 else 2*a*b/(a+b) for a,b in zip(h[:-1],h[1:])]; m[0],m[-1]=h[0],h[-1]
+    X=np.linspace(0,len(y)-1,n); i=np.minimum(X.astype(int),len(y)-2); t=X-i
+    return X,(2*t**3-3*t**2+1)*y[i]+(t**3-2*t**2+t)*m[i]+(-2*t**3+3*t**2)*y[i+1]+(t**3-t**2)*m[i+1]
 def cover():
-    "The main finding: one margin that divides into a wide band for the ship and a thin one for the oil."
-    from matplotlib.colors import LinearSegmentedColormap as LC
-    fig,ax=plt.subplots(figsize=(9.6,5.9)); ax.axis('off'); ax.set_title('The margin was in the ship, not the oil',fontsize=19,pad=14,**B)
-    T,S,O=25.6,22.5,3.2; up,dn=3.2,2.2; w=.13; t=np.linspace(0,1,200); e=t*t*(3-2*t); x0,x1=1+w,5.1
-    def band(a0,a1,d,c):
-        lo,hi=a0+d*e,a1+d*e; x=x0+(x1-x0)*t
-        P=Polygon(np.r_[np.c_[x,hi],np.c_[x,lo][::-1]],fc='none',ec='none'); ax.add_patch(P)
-        im=ax.imshow(np.linspace(0,1,400)[None],extent=(x0,x1,lo.min(),hi.max()),aspect='auto',cmap=LC.from_list('b',['#D5D5D2',c]),zorder=1); im.set_clip_path(P)
-    band(O,T,up,'#7FA593'); band(0,O,-dn,'#D08A86')
-    for x,y,h,c in ((1,0,T,INK),(x1,O+up,S,FR),(x1,-dn,O,LE)): ax.add_patch(Rectangle((x,y),w,h,fc=c,ec='none',zorder=3))
-    ax.text(.84,T/2+2.6,'About \\$26',ha='right',va='center',fontsize=19,**B); ax.text(.84,T/2-1.6,'a barrel, for a\ntrader who already\nhad a ship',ha='right',va='center',fontsize=14,linespacing=1.3)
-    for n,v,y,c in (('The ship','about \\$23',O+up+S/2,FR),('The oil','about \\$3',-dn+O/2,LE)):
-        ax.text(x1+w+.16,y+1.15,n,ha='left',va='center',fontsize=19,color=c,**B); ax.text(x1+w+.16,y-1.35,v,ha='left',va='center',fontsize=15)
-    ax.set_xlim(-1.15,7.25); ax.set_ylim(-3.2,T+up+.4); out(fig,'fig_cover')
+    "The main finding month by month: ship above, oil below, and the oil under the line where it loses money."
+    M=pd.read_csv(R+'results/oil_or_ship.csv',index_col='load'); mon=['Jul','Aug','Sep','Oct','Nov','Dec','Jan']
+    fig,ax=plt.subplots(figsize=(9.6,5.8)); ax.axis('off'); ax.set_title('Month by month, the ship carried the margin',fontsize=18,pad=14,**B)
+    o,s=M.oil.values.astype(float),M.ship.values.astype(float); X,O=smooth(o); _,S=smooth(s); base=np.maximum(O,0); top=np.maximum(smooth(np.maximum(o,0)+s)[1],base)
+    ax.add_patch(Rectangle((-.0,-13),6,13,fc='#E4ECEF',zorder=0))
+    grad(ax,np.r_[np.c_[X,top],np.c_[X,base][::-1]],'#A9C6B8',FR,True,2); up=np.r_[np.c_[X,base],np.c_[X,0*X][::-1]]; grad(ax,up,'#C96A66',LE,True,2)
+    lo=np.r_[np.c_[X,0*X],np.c_[X,np.minimum(O,0)][::-1]]; grad(ax,lo,LE,'#D58F8B',True,2)
+    for k in np.linspace(.12,.88,7): ax.plot(X,base+(top-base)*k,color='white',lw=.5,alpha=.35,zorder=3)
+    ax.plot([0,6],[0,0],color=INK,lw=1.3,zorder=4)
+    for i in range(7):
+        ax.text(i,-15.2,mon[i],ha='center',fontsize=13.5); b=max(o[i],0)
+        ax.plot([i,i],[b,b+s[i]],color='white',lw=.9,alpha=.7,zorder=3); ax.text(i-(.13 if i in(1,2) else 0),b+s[i]+1.4,f'{s[i]:.0f}',ha='center',fontsize=15,color=FR,zorder=5,**B); ax.text(i,-1 if o[i]>0 else o[i]-1,f'{o[i]:.0f}'.replace('-','\u2212'),ha='center',va='top',fontsize=14,color=LE,zorder=5,**B)
+    ax.text(3.5,29,'The ship',color='white',fontsize=18,ha='center',va='center',zorder=5,**B); ax.text(3.28,5.2,'The oil',color='white',fontsize=17,ha='center',va='center',zorder=5,**B)
+    ax.text(3,-19.2,'Estimated margin for a trader who already had a ship, \\$ a barrel',ha='center',fontsize=13)
+    ax.set_xlim(-.3,6.3); ax.set_ylim(-20.5,54); out(fig,'fig_cover')
+def boat(ax,x,y,c,s=1.0,kx=1.0,z=6):
+    "Small tanker silhouette, bow to the right, centred on x and standing on y. kx corrects for unequal axis scales."
+    h=np.array([(-1,.36),(1.06,.36),(1.16,.46),(.86,0),(-.86,0)]); b=np.array([(-.82,.36),(-.82,.86),(-.42,.86),(-.42,.36)]); f=np.array([(-.7,.86),(-.7,1.1),(-.56,1.1),(-.56,.86)])
+    for p in (h,b,f): ax.add_patch(Polygon(np.c_[x+p[:,0]*s*kx,y+p[:,1]*s],fc=c,ec='none',zorder=z))
+def clean(ax): ax.spines[['top','right','left','bottom']].set_visible(False); ax.tick_params(length=0)
 def oil_ship():
-    "Monthly margin of a trader with a ship, split into ship and oil. Labels are whole dollars."
-    M=pd.read_csv(R+'results/oil_or_ship.csv',index_col='load'); fig,ax=plt.subplots(figsize=(9,5)); ax.set_title('Ship and oil, month by month',fontsize=17.5,pad=34,**B)
+    "One ship a month. Hull height is the ship's part, the red cargo is the oil's part, and a red weight below the water is a loss on the oil."
+    M=pd.read_csv(R+'results/oil_or_ship.csv',index_col='load'); fig,ax=plt.subplots(figsize=(11,6)); ax.set_title('Ship and oil, month by month',fontsize=17.5,pad=12,**B); ax.axis('off')
+    X=np.linspace(-.6,6.6,800)
     for i,(k,r) in enumerate(M.iterrows()):
-        up=max(r.oil,0); ax.bar(i,r.ship,.64,bottom=up,color=FR); ax.bar(i,r.oil,.64,color=LE)
-        ax.text(i,up+r.ship/2,f'{r.ship:.0f}',ha='center',va='center',color='white',fontsize=15,**B)
-        big=abs(r.oil)>3; ax.text(i if big else i+.38,r.oil/2,f'{r.oil:.0f}'.replace('-','\u2212'),ha='center' if big else 'left',va='center',color='white' if big else LE,fontsize=15,**B)
-    ax.axhline(0,color=INK,lw=1); ax.set_xticks(range(7),['July','August','September','October','November','December','January'],fontsize=13); ax.tick_params(length=0); ax.set_ylabel('$ a barrel'); ax.set_ylim(-11,53); ax.set_xlim(-.55,6.55)
-    for x,t,c in ((.27,'The ship',FR),(.57,'The oil',LE)): ax.add_patch(Rectangle((x,1.035),.025,.04,fc=c,transform=ax.transAxes,clip_on=False)); ax.text(x+.035,1.055,t,transform=ax.transAxes,va='center',fontsize=14)
-    ax.spines[['top','right','left','bottom']].set_visible(False); ax.grid(axis='y',color='#E9E9E9'); ax.set_axisbelow(True); ax.tick_params(axis='x',pad=8); out(fig,'fig_oilship')
+        s,o=r.ship,r.oil; H=np.array([(i-.33,0),(i-.41,s),(i+.43,s),(i+.47,s+.9),(i+.31,0)]); ax.add_patch(Polygon(H,fc=FR,ec='none',zorder=3))
+        ax.text(i,s/2+.3,f'{s:.0f}',ha='center',va='center',color='white',fontsize=17,zorder=8,**B)
+        if o>0:
+            ax.add_patch(Rectangle((i-.16,s+.35),.5,o,fc=LE,ec='none',zorder=3)); top=s+max(o,3.2)+.35
+            ax.text(i+.09,s+.35+o/2,f'{o:.0f}',ha='center',va='center',color='white',fontsize=15 if o>3 else 1,zorder=8,**B) if o>3 else ax.text(i+.38,s+.35+o/2+.5,f'{o:.0f}',ha='left',va='center',color=LE,fontsize=15,**B)
+        else:
+            ax.plot([i,i],[0,-3.2],color=LE,lw=2,zorder=7); ax.add_patch(Polygon([(i-.15,-3.2),(i+.15,-3.2),(i+.25,-3.2+o),(i-.25,-3.2+o)],fc=LE,ec='none',zorder=7)); ax.text(i,-3.2+o/2,f'\u2212{-o:.0f}',ha='center',va='center',color='white',fontsize=14.5,zorder=8,**B)
+        ax.add_patch(Rectangle((i-.38,s),.13,3.4,fc=INK,ec='none',zorder=2)); ax.text(i,-15.6,['July','August','September','October','November','December','January'][i],ha='center',fontsize=14)
+    for d,a,c,z in ((.9,.3,'#C9D9DF',5),(.1,.3,'#AFC6CE',6)): ax.fill_between(X,d+a*np.sin(X*17+d*4),-13,color=c,lw=0,zorder=z if d<.5 else 4,alpha=.75)
+    for x,t,c in ((-.45,'The ship',FR),(.55,'The oil',LE)): ax.add_patch(Rectangle((x,46),.1,2,fc=c)); ax.text(x+.16,47,t,va='center',fontsize=14.5)
+    ax.set_xlim(-.6,6.6); ax.set_ylim(-17,52); out(fig,'fig_oilship')
 def freight_test():
-    "The July to January average if ships earned only part of the published rate."
-    F=pd.read_csv(R+'results/freight_test.csv',index_col=0); fig,ax=plt.subplots(figsize=(9,4.8)); ax.set_title('If ships earned less than the published rate',fontsize=17.5,pad=34,**B)
-    for i,(k,r) in enumerate(F.iterrows()):
-        ax.bar(i,r.oil,.58,color=LE); ax.bar(i,r.ship,.58,bottom=r.oil,color=FR)
-        for y,v in ((r.oil/2,r.oil),(r.oil+r.ship/2,r.ship)): ax.text(i,y,f'{v:.1f}',ha='center',va='center',color='white',fontsize=15,**B)
-    ax.set_xticks(range(4),['Published\nrate','Three-quarters','Half','A third'],fontsize=13.5); ax.tick_params(length=0); ax.set_ylabel('$ a barrel, July to January average'); ax.set_ylim(0,28); ax.set_xlim(-.55,3.55)
-    for x,t,c in ((.27,'The ship',FR),(.57,'The oil',LE)): ax.add_patch(Rectangle((x,1.035),.025,.04,fc=c,transform=ax.transAxes,clip_on=False)); ax.text(x+.035,1.055,t,transform=ax.transAxes,va='center',fontsize=14)
-    ax.spines[['top','right','left']].set_visible(False); ax.grid(axis='y',color='#E9E9E9'); ax.set_axisbelow(True); out(fig,'fig_freighttest')
+    "Ship and oil as the true freight rate falls. Both are straight lines in the share of the published rate, so two rows fix them."
+    F=pd.read_csv(R+'results/freight_test.csv',index_col=0); a,b=F.iloc[0],F.iloc[2]; L=lambda c,x: b[c]+(a[c]-b[c])*(x-50)/50
+    fig,ax=plt.subplots(figsize=(9.6,5.6)); ax.set_title('Where the ship stops winning',fontsize=17.5,pad=16,**B); x=np.linspace(100,20,400); s,o=L('ship',x),L('oil',x); cr=50-50*(b.ship-b.oil)/((a.ship-b.ship)-(a.oil-b.oil))
+    ax.fill_between(x,s,o,where=x>=cr,color=FR,alpha=.22,lw=0); ax.fill_between(x,s,o,where=x<=cr,color=LE,alpha=.22,lw=0)
+    ax.plot(x,s,color=FR,lw=4,solid_capstyle='round'); ax.plot(x,o,color=LE,lw=4,solid_capstyle='round')
+    for v,t in ((50,"Frontline's\nchief executive"),(100/3,'Chi and\nEwald')):
+        ax.plot([v,v],[0,15.6],color=INK,lw=1.2,ls=(0,(3,2.5)),zorder=1); ax.text(v,16.1,t,ha='center',va='bottom',fontsize=12.5,linespacing=1.15)
+        for c,k in ((FR,'ship'),(LE,'oil')): ax.plot(v,L(k,v),'o',ms=9,color=c,mec='white',mew=1.5,zorder=5)
+    ax.plot(cr,L('oil',cr),'o',ms=13,color='white',mec=INK,mew=2.2,zorder=6); ax.annotate(f'Equal at\n{cr:.0f}%',(cr,L('oil',cr)-.5),(41.6,2.4),ha='center',fontsize=13.5,arrowprops=dict(arrowstyle='-',color=INK),zorder=6,**B)
+    ax.text(99,24,f'The ship, {a.ship:.1f}',color=FR,fontsize=15.5,ha='left',va='bottom',**B); ax.text(99,a.oil-.9,f'The oil, {a.oil:.1f}',color=LE,fontsize=15.5,ha='left',va='top',**B)
+    ax.text(80,11.3,'Ship ahead',color=FR,fontsize=15,ha='center',va='center'); ax.text(24.5,7.9,'Oil ahead',color=LE,fontsize=13,ha='center',va='center')
+    ax.set_xlim(101,20); ax.set_ylim(0,26.5); ax.set_xticks([100,80,60,40,20],['100%','80%','60%','40%','20%']); ax.tick_params(axis='x',pad=10); ax.set_xlabel('What ships really earned, as a share of the published rate',labelpad=8); ax.set_ylabel('$ a barrel'); clean(ax); ax.grid(axis='y',color='#EEEEEE'); ax.set_axisbelow(True); out(fig,'fig_freighttest')
+def crossing_race():
+    "Each ship stops at the cost of crossing. The black bar is the price gap it had to beat."
+    G=pd.read_csv(R+'results/gap_against_cost.csv'); fig,ax=plt.subplots(figsize=(10.4,6.4)); ax.set_title('Did the price gap cover the crossing?',fontsize=17.5,pad=14,**B)
+    N=['Qatar,\nlate August','Iraq,\nSeptember','Iraq, December\n(costs to 2 Dec)','Iraq, December\n(costs on 15 Dec)']; ax.add_patch(Rectangle((0,-.75),34,4.4,fc='#EAF0F2',ec='none',zorder=0))
+    for i,r in enumerate(G.itertuples()):
+        y=3-i; f=(r.freight_low+r.freight_high)/2; h=.3
+        for a_,b_,c0,c1 in ((0,f,'#C3D5CC',FR),(f,r.cost_middle,IN,IN)): im=ax.imshow(np.linspace(0,1,200)[None],extent=(a_,b_,y-h/2,y+h/2),aspect='auto',cmap=LC.from_list('g',[c0,c1]),zorder=2)
+        ax.plot([r.cost_low,r.cost_high],[y-.27]*2,color='#8A7443',lw=1.6,zorder=3); [ax.plot([v,v],[y-.33,y-.21],color='#8A7443',lw=1.6,zorder=3) for v in (r.cost_low,r.cost_high)]
+        ax.add_patch(Rectangle((r.gap_low-.12,y-.4),r.gap_high-r.gap_low+.24,.8,fc=INK,ec='none',zorder=5)); boat(ax,r.cost_middle-1.16*.42*2.3*1.25,y-.16,LE if r.cost_middle>r.gap_high else '#1E4534',.42,2.3*1.25)
+        g=('at least ' if i==1 else '')+f'{r.gap_low:.0f} to {r.gap_high:.0f}'; ax.text((r.gap_low+r.gap_high)/2,y+.44,g,ha='center',va='bottom',fontsize=12.5,zorder=7,**B)
+        ax.text(f/2,y,f'{f:.0f}',ha='center',va='center',color=INK,fontsize=12.5,zorder=6)
+    H=[Rectangle((0,0),1,1,fc=c) for c in (INK,'#7FA593',IN)]; ax.legend(H,['Price gap','Extra freight','Insurance, middle quote'],ncol=3,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.13),fontsize=13,handlelength=1,handleheight=1)
+    ax.set_yticks([3,2,1,0],N,fontsize=13); ax.set_xlim(0,34); ax.set_ylim(-.75,3.8); ax.set_xlabel('$ a barrel'); ax.set_aspect('auto'); clean(ax); ax.set_position([.21,.2,.58,.68]); out(fig,'fig_gapcost')
+def deal_ships():
+    "Ship deals against the published extra for loading inside. June's three deals are one rounded range, because two of the rates are licensed, set against the average published difference on their dates (4.4)."
+    D=pd.read_csv(R+'results/ship_deals.csv',parse_dates=['date']); D=D[D.date>='2026-07-01']; fig,ax=plt.subplots(figsize=(10.4,6)); ax.set_title('Nine reported ship deals',fontsize=17.5,pad=14,**B)
+    top=len(D); SF='#8FB3A2'; ax.add_patch(Rectangle((-5,-.7),24,top+1.45,fc='#EAF0F2',ec='none',zorder=0)); ax.plot([0,0],[-.7,top+.75],color='white',lw=2,zorder=1)
+    rows=[(top,'June, three deals',4,7,4.4,True)]+[(top-1-i,f"{r.date.strftime('%-d %b')}, {r.ship}",(r.extra_low+r.extra_high)/2,None,r.published,r.loaded_inside) for i,r in enumerate(D.itertuples())]
+    for y,l,e,e2,p,ins in rows:
+        c=FR if ins else SF
+        if e2: ax.plot([e,e2],[y-.13]*2,color=c,lw=3,alpha=.5,zorder=2); [boat(ax,v,y-.2,c,.44,1.25*1.3) for v in (e,(e+e2)/2,e2)]; ax.text(e2+.9,y,'4 to 7',va='center',fontsize=12.5,color=c,**B)
+        else: ax.plot([p,e],[y-.13]*2,color=c,lw=3,alpha=.35,zorder=2); boat(ax,e,y-.2,c,.52,1.25*1.3); right=e>=p; ax.text(e+(1.1 if right else -1.1),y,f'{e:.1f}'.replace('-','\u2212'),va='center',ha='left' if right else 'right',fontsize=12.5,color=FR if ins else '#4F7766',**B)
+        ax.plot([p,p],[y-.34,y+.34],color=INK,lw=3,zorder=5)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Rectangle((0,0),1,1,fc=FR,label='Loaded inside'),Rectangle((0,0),1,1,fc=SF,label='Loading port unclear'),Line2D([],[],color=INK,lw=3,label='Published rate')],ncol=3,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.12),fontsize=13,handlelength=1,handleheight=1)
+    ax.set_yticks([r[0] for r in rows],[r[1] for r in rows],fontsize=12.5); ax.set_xlim(-5,19); ax.set_ylim(-.7,top+.75); ax.set_xlabel('Extra freight, $ a barrel'); ax.set_xticks([0,5,10,15]); clean(ax); ax.set_position([.21,.2,.58,.68]); out(fig,'fig_deals')
 if __name__=='__main__':
-    for f in (cover,oil_ship,freight_test,strait,months,pairs): f()
+    for f in (cover,oil_ship,freight_test,strait,months,pairs,crossing_race,deal_ships): f()
