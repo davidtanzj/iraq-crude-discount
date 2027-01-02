@@ -164,5 +164,14 @@ def deal_ships():
     from matplotlib.lines import Line2D
     ax.legend(handles=[Rectangle((0,0),1,1,fc=FR,label='Loaded inside'),Rectangle((0,0),1,1,fc=SF,label='Loading port unclear'),Line2D([],[],color=INK,lw=3,label='Published rate')],ncol=3,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.12),fontsize=13,handlelength=1,handleheight=1)
     ax.set_yticks([r[0] for r in rows],[r[1] for r in rows],fontsize=12.5); ax.set_xlim(-5,19); ax.set_ylim(-.7,top+.75); ax.set_xlabel('Extra freight, $ a barrel'); ax.set_xticks([0,5,10,15]); clean(ax); ax.set_position([.21,.2,.58,.68]); out(fig,'fig_deals')
+def shocks():
+    """Share of a year's hire earned so far, after the 2020 and 2026 shocks."""
+    S=pd.read_csv(R+'results/shocks.csv'); fig,ax=plt.subplots(figsize=(8.6,4.9)); ax.set_title('Two shocks that looked alike for three months',fontsize=17.5,pad=15,**B)
+    ax.axhline(100,color=INK,lw=1.2,ls=(0,(4,3))); ax.text(12,103,"Full year's hire",ha='right',va='bottom',fontsize=13)
+    for k,c in (('april_2020',INK),('july_2026',FR)): ax.plot(S.months,S[k],color=c,lw=3.2,marker='o',ms=8)
+    ax.text(6.25,S.july_2026[2],'Hormuz, from July 2026',color=FR,va='center',**B); ax.text(12,S.april_2020[4]-22,'Oil storage rush, from April 2020',ha='right',**B)
+    ax.set_xlim(0,12.3); ax.set_ylim(0,135); ax.set_xticks([0,3,6,9,12]); ax.set_xlabel('Months since the hire'); ax.set_ylabel("Share of the year's hire earned"); ax.yaxis.set_major_formatter(lambda v,_:f'{v:.0f}%')
+    for e in ('top','right'): ax.spines[e].set_visible(False)
+    out(fig,'fig_shocks')
 if __name__=='__main__':
-    for f in (cover,oil_ship,freight_test,strait,months,pairs,bridges,deal_ships): f()
+    for f in (cover,oil_ship,freight_test,strait,months,pairs,bridges,deal_ships,shocks): f()
